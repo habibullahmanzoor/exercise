@@ -1,512 +1,170 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#FAF9F6">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="#EDEAE4" name="theme-color"/>
 <title>NOOR FIT — Online Fitness for Women</title>
-<meta name="description" content="Live online fitness classes for women only. Fat loss, strength, flexibility and joint pain management. 3-day free trial.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta content="Live online fitness classes for women only. Fat loss, strength, flexibility and joint pain management. 3-day free trial." name="description"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
 <style>
-  :root{
-    --bg: #FAF9F6;
-    --surface: #FFFFFF;
-    --text: #1A1918;
-    --text-muted: #66635D;
-    --accent: #8C4A5B; 
-    --accent-hover: #733A49;
-    --border: #E8E6E1;
-    --border-light: #F0EDE8;
-    
-    --maxw: 1100px; /* Slightly narrower container for a tighter look */
-    --pad: clamp(16px, 4vw, 32px);
-  }
-
-  *, *::before, *::after { box-sizing: border-box; }
-  html { 
-    -webkit-text-size-adjust: 100%; 
-    scroll-behavior: smooth;
-    scroll-padding-top: 70px; 
-  }
-  body {
-    margin: 0;
-    background-color: var(--bg);
-    color: var(--text);
-    font-family: 'Manrope', system-ui, sans-serif;
-    font-size: 16px;
-    line-height: 1.55; /* Tighter line height */
-    -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
-  }
-  body { padding-bottom: 70px; }
-
-  h1, h2, h3, p, figure, dl, dd, dt { margin: 0; }
-  ul, ol { margin: 0; padding: 0; list-style: none; }
-  a { color: inherit; text-decoration: none; }
-  img, svg { display: block; max-width: 100%; }
-  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
-
-  .wrap { width: 100%; max-width: var(--maxw); margin-inline: auto; padding-inline: var(--pad); }
-
-  /* ---------- TYPE ---------- */
-  h1, h2, h3, .font-display { 
-    font-family: 'Outfit', sans-serif; 
-    font-weight: 600; 
-    letter-spacing: -0.02em; 
-    text-wrap: balance;
-  }
-  h1 { font-size: clamp(2rem, 6vw, 3.2rem); line-height: 1.1; margin-bottom: 12px; }
-  h2 { font-size: clamp(1.6rem, 4vw, 2.2rem); line-height: 1.15; margin-bottom: 12px; }
-  h3 { font-size: 1.1rem; font-weight: 600; margin-bottom: 6px; }
-
-  .eyebrow {
-    display: inline-block;
-    font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em;
-    text-transform: uppercase; color: var(--accent); margin-bottom: 12px;
-    padding-bottom: 4px; border-bottom: 2px solid var(--accent);
-  }
-  .lede { color: var(--text-muted); font-size: clamp(1rem, 1.2vw, 1.1rem); line-height: 1.5; max-width: 50ch; }
-
-  /* ---------- BUTTONS ---------- */
-  .btn {
-    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-    padding: 14px 24px; border-radius: 4px; font-weight: 600; font-size: 0.9rem;
-    transition: all 0.2s ease;
-    min-height: 44px;
-  }
-  .btn svg { width: 14px; height: 14px; transition: transform 0.2s ease; }
-  .btn:hover svg { transform: translateX(3px); }
-  
-  .btn-primary { background-color: var(--accent); color: #fff; }
-  .btn-primary:hover { background-color: var(--accent-hover); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(140, 74, 91, 0.15); }
-  
-  .btn-outline { border: 1px solid var(--border); color: var(--text); background-color: transparent; }
-  .btn-outline:hover { border-color: var(--text); background-color: var(--surface); }
-  
-  .btn-block { width: 100%; }
-
-  /* ---------- HEADER ---------- */
-  .site-header {
-    position: sticky; top: 0; z-index: 50;
-    background-color: rgba(250, 249, 246, 0.95);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border-bottom: 1px solid var(--border);
-    transition: box-shadow 0.3s ease;
-  }
-  .nav { display: flex; align-items: center; justify-content: space-between; height: 60px; }
-  .wordmark { font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 1.1rem; letter-spacing: 0.1em; }
-  
-  .nav-links { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; background: var(--bg); border-bottom: 1px solid var(--border); padding: 8px var(--pad) 16px; box-shadow: 0 10px 20px rgba(0,0,0,0.05); }
-  .nav-links.open { display: flex; }
-  .nav-links a { padding: 12px 0; font-weight: 500; color: var(--text-muted); border-bottom: 1px solid var(--border-light); transition: color 0.2s; font-size: 0.95rem; }
-  .nav-links a:hover { color: var(--accent); }
-  
-  .nav-actions { display: flex; align-items: center; gap: 12px; }
-  .nav-actions .btn { display: none; }
-  .nav-toggle { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 4px; }
-  
-  @media (min-width: 840px) {
-    .nav { height: 72px; }
-    .nav-links { display: flex; position: static; flex-direction: row; gap: 28px; background: none; border: 0; padding: 0; margin-inline: auto; box-shadow: none; }
-    .nav-links a { padding: 0; border: 0; font-size: 0.9rem; }
-    .nav-toggle { display: none; }
-    .nav-actions .btn { display: inline-flex; padding: 10px 20px; min-height: auto; }
-  }
-
-  /* ---------- HERO ---------- */
-  .hero { padding-block: clamp(30px, 5vw, 60px); border-bottom: 1px solid var(--border); overflow: hidden; }
-  .hero-grid { display: grid; gap: 24px; align-items: center; }
-  
-  @media (min-width: 900px) { 
-    .hero-grid { grid-template-columns: 1.2fr 0.8fr; gap: 40px; } 
-    .hero { padding-block: clamp(40px, 6vw, 80px); }
-  }
-
-  .hero-actions { display: flex; flex-direction: column; gap: 10px; margin-top: 24px; }
-  @media (min-width: 600px) { .hero-actions { flex-direction: row; } }
-  
-  .hero-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--border); }
-  .hero-facts dt { font-size: 0.65rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); margin-bottom: 2px; }
-  .hero-facts dd { font-family: 'Outfit', sans-serif; font-size: 1.05rem; font-weight: 600; }
-  
-  /* Smaller, more compact image */
-  .hero-art { width: 100%; max-width: 240px; justify-self: center; position: relative; margin-top: 0; }
-  @media (min-width: 900px) { .hero-art { max-width: 300px; } }
-  
-  .hero-art::before {
-    content: ""; position: absolute; inset: -8px -8px 8px 8px;
-    border: 1px solid var(--border); border-radius: 6px; z-index: -1;
-    transition: all 0.4s ease;
-  }
-  
-  .art-frame { border-radius: 6px; overflow: hidden; border: 1px solid var(--border); background: #EBE6DF; aspect-ratio: 1/1; box-shadow: 0 10px 20px rgba(0,0,0,0.06); }
-  @media (min-width: 600px) { .art-frame { aspect-ratio: 4/5; } }
-  .art-frame img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
-
-  /* ---------- SECTIONS ---------- */
-  .section { padding-block: clamp(36px, 6vw, 64px); border-bottom: 1px solid var(--border); }
-  .section-head { max-width: 600px; margin-bottom: 24px; }
-  .section-head p { color: var(--text-muted); font-size: 1rem; margin-top: 8px; }
-
-  /* ---------- PROGRAMS ---------- */
-  .programs-list { display: grid; gap: 0; border-top: 1px solid var(--border); }
-  .programs-list li { 
-    display: grid; grid-template-columns: 32px 1fr; gap: 12px; 
-    padding: 20px 0; border-bottom: 1px solid var(--border); 
-    align-items: start;
-  }
-  
-  @media (min-width: 768px) {
-    .programs-list li { 
-      grid-template-columns: 64px 220px 1fr; gap: 20px; align-items: baseline; 
-      padding: 24px 16px; margin-inline: -16px; border-radius: 6px;
-      transition: background-color 0.2s ease, border-color 0.2s ease;
-    }
-    .programs-list li:hover { background-color: var(--surface); border-bottom-color: transparent; }
-    .prog-body { display: contents; }
-  }
-  .prog-num { font-family: 'Outfit', sans-serif; font-size: 0.85rem; font-weight: 700; color: var(--accent); }
-  .prog-title { font-family: 'Outfit', sans-serif; font-size: 1.3rem; font-weight: 600; margin-bottom: 4px; }
-  @media (min-width: 768px) { .prog-title { font-size: 1.4rem; margin-bottom: 0; } }
-  .prog-desc { color: var(--text-muted); font-size: 0.95rem; max-width: 55ch; }
-
-  /* ---------- TRAINER ---------- */
-  .trainer-grid { display: grid; gap: 24px; }
-  @media (min-width: 860px) { .trainer-grid { grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; } }
-  .trainer-copy p { color: var(--text-muted); font-size: 1rem; margin-bottom: 12px; }
-  .trainer-sig { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border); }
-  .trainer-sig .name { font-family: 'Outfit', sans-serif; font-size: 1.3rem; font-weight: 600; }
-  .trainer-sig .role { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent); margin-top: 2px; font-weight: 600; }
-
-  .info-box { 
-    background: var(--surface); border: 1px solid var(--border); border-radius: 8px; 
-    padding: 24px 20px; position: relative; box-shadow: 0 8px 20px rgba(0,0,0,0.02);
-  }
-  @media (min-width: 600px) { .info-box { padding: 32px; } }
-  .info-box::before {
-    content: "“"; position: absolute; top: 5px; left: 16px;
-    font-family: 'Outfit', sans-serif; font-size: 5rem; line-height: 1; color: var(--border-light); z-index: 0;
-  }
-  .info-box blockquote { font-family: 'Outfit', sans-serif; font-size: 1.1rem; line-height: 1.4; font-weight: 500; margin-bottom: 16px; position: relative; z-index: 1; }
-  @media (min-width: 600px) { .info-box blockquote { font-size: 1.25rem; margin-bottom: 24px; } }
-  .info-box ul { display: grid; gap: 8px; font-size: 0.9rem; color: var(--text-muted); position: relative; z-index: 1; }
-  .info-box li { display: flex; gap: 8px; align-items: flex-start; }
-  .info-box li::before { content: "→"; color: var(--accent); font-weight: bold; }
-
-  /* ---------- SCHEDULE ---------- */
-  .schedule-grid { display: grid; gap: 16px; }
-  @media (min-width: 768px) { .schedule-grid { grid-template-columns: 1fr 1fr; gap: 20px; } }
-  .schedule-card { padding: 24px 20px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); }
-  @media (min-width: 600px) { .schedule-card { padding: 32px; } }
-  .schedule-card h3 { font-size: 1.25rem; margin-bottom: 6px; }
-  .schedule-card p { color: var(--text-muted); font-size: 0.9rem; }
-  
-  .schedule-card.highlight { 
-    background: var(--accent); color: #fff; border-color: var(--accent); 
-    box-shadow: 0 10px 20px rgba(140, 74, 91, 0.15);
-  }
-  .schedule-card.highlight h3 { color: #fff; }
-  .schedule-card.highlight p { color: rgba(255,255,255,0.85); }
-  .schedule-card.highlight .btn { border-color: #fff; color: #fff; }
-  .schedule-card.highlight .btn:hover { background: #fff; color: var(--accent); }
-  
-  .schedule-time { 
-    font-family: 'Outfit', sans-serif; font-size: 1.6rem; font-weight: 600; 
-    margin: 16px 0; padding-bottom: 16px; border-bottom: 1px solid var(--border-light); 
-  }
-  @media (min-width: 600px) { .schedule-time { font-size: 1.8rem; margin: 20px 0; padding-bottom: 20px; } }
-  .schedule-card.highlight .schedule-time { border-bottom-color: rgba(255,255,255,0.2); }
-  
-  /* ---------- PRICING ---------- */
-  .pricing-grid { display: grid; gap: 16px; align-items: stretch; }
-  @media (min-width: 768px) { .pricing-grid { grid-template-columns: 1fr 1fr; gap: 24px; } }
-  
-  .price-card { 
-    padding: 24px 20px; border-radius: 8px; border: 1px solid var(--border); 
-    background: var(--surface); display: flex; flex-direction: column; 
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-  }
-  @media (min-width: 600px) { .price-card { padding: 32px; } }
-  .price-card:hover { transform: translateY(-2px); box-shadow: 0 12px 24px rgba(0,0,0,0.04); }
-  
-  .price-card.featured { 
-    border: 2px solid var(--accent); position: relative; 
-    box-shadow: 0 8px 20px rgba(140, 74, 91, 0.06);
-    margin-top: 8px; 
-  }
-  .price-card.featured::before {
-    content: "MOST POPULAR"; position: absolute; top: 0; left: 50%; transform: translate(-50%, -50%);
-    background: var(--accent); color: #fff; font-size: 0.6rem; font-weight: 700; 
-    letter-spacing: 0.1em; padding: 4px 10px; border-radius: 99px; white-space: nowrap;
-  }
-  
-  .price-label { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); margin-bottom: 8px; }
-  .price-card.featured .price-label { color: var(--accent); }
-  .price-amount { font-family: 'Outfit', sans-serif; font-size: 2.2rem; font-weight: 600; line-height: 1; margin-bottom: 6px; }
-  @media (min-width: 600px) { .price-amount { font-size: 2.8rem; } }
-  .price-amount span { font-size: 0.85rem; font-family: 'Manrope', sans-serif; color: var(--text-muted); font-weight: 600; }
-  .price-desc { color: var(--text-muted); margin-bottom: 20px; font-size: 0.95rem; }
-  .price-features { display: grid; gap: 8px; margin-bottom: 24px; font-size: 0.9rem; }
-  .price-features li { display: flex; gap: 8px; align-items: flex-start; }
-  .price-features li::before { 
-    content: ""; display: inline-block; flex-shrink: 0; width: 5px; height: 5px; margin-top: 6px;
-    border-radius: 50%; background: var(--accent); 
-  }
-  .price-card .btn { margin-top: auto; }
-
-  /* ---------- CONTACT ---------- */
-  .contact-section { padding-block: clamp(36px, 6vw, 64px); background: var(--surface); border-bottom: 1px solid var(--border); }
-  .contact-grid { display: grid; gap: 24px; }
-  @media (min-width: 820px) { .contact-grid { grid-template-columns: 1.2fr 0.8fr; gap: 48px; align-items: center; } }
-  .contact-grid h2 { font-size: clamp(1.8rem, 5vw, 2.5rem); }
-  
-  .contact-details { display: grid; gap: 0; border-top: 1px solid var(--border); }
-  .contact-details li { display: grid; grid-template-columns: 80px 1fr; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border); align-items: center; }
-  .contact-details li:last-child { border-bottom: 0; }
-  .contact-details .k { color: var(--text-muted); font-size: 0.8rem; font-weight: 500; }
-  .contact-details .v { font-weight: 600; font-size: 0.95rem; }
-  .contact-details a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; transition: color 0.2s; }
-  .contact-details a:hover { color: var(--accent-hover); }
-
-  /* ---------- FOOTER ---------- */
-  .site-footer { padding-block: 24px; font-size: 0.8rem; color: var(--text-muted); background: var(--bg); }
-  .foot { display: flex; flex-direction: column; gap: 8px; }
-  @media (min-width: 720px) { .foot { flex-direction: row; justify-content: space-between; align-items: center; } }
-
-  /* ---------- STICKY MOBILE CTA ---------- */
-  .sticky-cta { 
-    position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; 
-    display: flex; gap: 8px; padding: 8px var(--pad) calc(8px + env(safe-area-inset-bottom)); 
-    background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px);
-    border-top: 1px solid var(--border); 
-  }
-  .sticky-cta .btn { flex: 1; padding-block: 12px; border-radius: 4px; font-size: 0.85rem; }
-  @media (min-width: 840px) { 
-    body { padding-bottom: 0; } 
-    .sticky-cta { display: none; } 
-  }
+:root{--stone:#EDEAE4;--graphite:#25282D;--cobalt:#2454D6;--light:#F8F7F4;--muted:#565A61;--line:#C9C6C0}*{box-sizing:border-box}html{scroll-padding-top:76px;scroll-behavior:smooth}body{margin:0;background:var(--stone);color:var(--graphite);font:16px/1.55 Manrope,system-ui,sans-serif;padding-bottom:calc(76px + env(safe-area-inset-bottom))}h1,h2,h3,p,figure,dl,dd{margin:0}h1,h2,h3{line-height:1.13;letter-spacing:-.035em}h1{font-size:clamp(2.15rem,8.7vw,4.4rem);font-weight:700;max-width:13ch}h2{font-size:clamp(1.65rem,4vw,2.65rem);margin-bottom:14px}h3{font-size:1.15rem}p{max-width:62ch}a{color:inherit;text-decoration:none}ul{padding:0;margin:0;list-style:none}img{display:block;width:100%}svg{display:block}button{font:inherit;color:inherit;background:none;border:0}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #2454D6;outline-offset:4px}.wrap{width:min(100%,1100px);margin:auto;padding-inline:20px}.site-header{position:sticky;top:0;z-index:20;background:var(--stone);border-bottom:1px solid var(--line)}.nav{display:flex;align-items:center;justify-content:space-between;height:60px}.wordmark{font-weight:800;letter-spacing:.12em}.nav-toggle{width:48px;height:48px;display:grid;place-items:center;cursor:pointer}.nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:var(--stone);padding:8px 20px 16px;border-bottom:1px solid var(--line)}.nav-links.open{display:grid}.nav-links a{padding:12px 0}.nav-actions>.btn{display:none}.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:50px;padding:12px 20px;font-weight:700;border-radius:3px;text-align:center}.btn svg{width:18px;height:18px}.btn-primary{background:var(--cobalt);color:white}.btn-primary:hover{background:#183DA8}.btn-outline{border:1px solid currentColor}.btn-block{width:100%}.hero{padding:26px 0 22px}.hero-grid{display:grid;gap:20px;align-items:center}.hero .lede{margin-top:12px;color:var(--muted)}.quick-facts{margin-top:16px;font-size:.9rem;line-height:1.65}.quick-facts strong{font-size:1rem}.hero-actions{margin-top:16px}.hero-actions .btn{width:100%}.art-frame{overflow:hidden;background:var(--line);aspect-ratio: 4/3}.art-frame img{height:100%;object-fit:cover;object-position:center}.section,.contact-section{padding-block:32px;border-bottom:1px solid var(--line)}#schedule{background:var(--graphite);color:var(--light);padding-block:24px}#schedule h2{font-size:1.35rem;margin-bottom:8px}#schedule p{color:#EDEAE4}.section-head{margin-bottom:18px}.section-head p,.prog-desc,.trainer-copy p,.price-desc,.faq-list p{color:var(--muted)}.programs-list{border-top:1px solid var(--line)}.programs-list li{padding:16px 0;border-bottom:1px solid var(--line)}.prog-title{margin-bottom:5px}.trainer-grid{display:grid;gap:22px}.info-box{border-left:3px solid var(--graphite);padding-left:16px}.info-box h3{margin-bottom:6px}.pricing-grid{display:grid;gap:0;border-top:1px solid var(--line)}.price-card{padding:22px 0;border-bottom:1px solid var(--line)}.price-label{font-weight:700}.price-amount{font-size:2.5rem;font-weight:700;letter-spacing:-.05em;line-height:1.2;margin:8px 0}.price-amount span{font-size:.85rem;letter-spacing:0;font-weight:500}.price-features{margin:16px 0;display:grid;gap:7px}.price-features li{padding-left:14px;position:relative}.price-features li:before{content:"";position:absolute;left:0;top:.7em;width:4px;height:4px;background:var(--graphite)}.faq-list{border-top:1px solid var(--line)}details{border-bottom:1px solid var(--line)}summary{cursor:pointer;min-height:52px;padding:14px 30px 14px 0;font-weight:700;list-style:none;position:relative}summary::-webkit-details-marker{display:none}summary:after{content:"+";position:absolute;right:3px;font-size:1.3rem;top:10px}details[open] summary:after{content:"−"}details p{padding-bottom:16px}.contact-section,.site-footer{background:var(--graphite);color:var(--light)}.contact-number{margin-top:18px}.contact-number a{text-decoration:underline}.site-footer{padding:20px 0;font-size:.8rem}.foot{display:grid;gap:4px}.sticky-cta{position:fixed;bottom:0;left:0;right:0;z-index:30;background:var(--stone);border-top:1px solid var(--line);padding:9px 20px calc(9px + env(safe-area-inset-bottom))}.sticky-cta .btn{width:100%}@media(min-width:840px){body{padding-bottom:0}.wrap{padding-inline:32px}.nav{height:72px}.nav-toggle,.sticky-cta{display:none}.nav-actions>.btn{display:inline-flex}.nav-links,.nav-links.open{display:flex;position:static;gap:22px;padding:0;border:0;background:none;font-size:.9rem}.hero{padding:48px 0}.hero-grid{grid-template-columns:1.1fr .9fr;gap:48px}.art-frame{aspect-ratio:4/3}.hero-actions .btn{width:auto}.section,.contact-section{padding-block:52px}.prog-body{display:grid;grid-template-columns:220px 1fr;gap:20px}.trainer-grid{grid-template-columns:1fr 1fr;gap:48px}.pricing-grid{grid-template-columns:1fr 1fr;gap:40px}.price-card{display:flex;flex-direction:column}.price-card .btn{margin-top:auto}.foot{display:flex;justify-content:space-between}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-
 <header class="site-header" id="header">
-  <div class="wrap nav">
-    <a href="#top" class="wordmark">NOOR FIT</a>
-    <nav class="nav-links" id="menu">
-      <a href="#programs">Programs</a>
-      <a href="#trainer">Trainer</a>
-      <a href="#schedule">Schedule</a>
-      <a href="#pricing">Pricing</a>
-      <a href="#contact">Contact</a>
-    </nav>
-    <div class="nav-actions">
-      <a href="#contact" class="btn btn-primary">Start Free Trial</a>
-      <button class="nav-toggle" id="navToggle" aria-label="Menu">
-        <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><path d="M4 8h16M4 16h16"/></svg>
-      </button>
-    </div>
-  </div>
+<div class="wrap nav">
+<a class="wordmark" href="#top">NOOR FIT</a>
+<nav class="nav-links" id="menu">
+<a href="#programs">Programs</a>
+<a href="#trainer">Trainer</a>
+<a href="#schedule">Schedule</a>
+<a href="#pricing">Pricing</a>
+<a href="#contact">Contact</a>
+<a href="#faq">FAQs</a></nav>
+<div class="nav-actions">
+<a class="btn btn-primary" href="#contact">Start Free Trial</a>
+<button aria-controls="menu" aria-expanded="false" aria-label="Menu" class="nav-toggle" id="navToggle">
+<svg fill="none" height="20" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="20"><path d="M4 8h16M4 16h16"></path></svg>
+</button>
+</div>
+</div>
 </header>
-
 <main id="top">
-  <!-- HERO -->
-  <section class="hero">
-    <div class="wrap hero-grid">
-      <div>
-        <p class="eyebrow">Live Online · Women Only</p>
-        <h1>Online Female Fitness Class</h1>
-        <p class="lede">Live 50-minute classes with certified trainer Sajida Manzoor. Build strength, lose fat, and move without pain — all from the privacy of your home.</p>
-        
-        <div class="hero-actions">
-          <a href="#contact" class="btn btn-primary">
-            Claim 3-Day Trial
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-          </a>
-          <a href="#pricing" class="btn btn-outline">View Plans</a>
-        </div>
-        
-        <dl class="hero-facts">
-          <div><dt>Class Time</dt><dd>3:30–4:20 PM</dd></div>
-          <div><dt>Trial</dt><dd>3 Days Free</dd></div>
-          <div><dt>Monthly</dt><dd>11,000 PKR</dd></div>
-        </dl>
-      </div>
-      <figure class="hero-art">
-        <div class="art-frame">
-          <img src="https://images.pexels.com/photos/6389077/pexels-photo-6389077.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Woman in hijab lifting a dumbbell">
-        </div>
-      </figure>
-    </div>
-  </section>
+<!-- HERO -->
+<section class="hero">
+<div class="wrap hero-grid">
+<div>
 
-  <!-- PROGRAMS -->
-  <section id="programs" class="section">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow">The Curriculum</p>
-        <h2>Four pillars of training.</h2>
-        <p>Every session is live and capped in size, ensuring you get real-time form corrections.</p>
-      </div>
-      <ul class="programs-list">
-        <li>
-          <span class="prog-num">01</span>
-          <div class="prog-body">
-            <h3 class="prog-title">Fat Loss</h3>
-            <p class="prog-desc">Low-impact conditioning circuits that burn calories without stressing your joints.</p>
-          </div>
-        </li>
-        <li>
-          <span class="prog-num">02</span>
-          <div class="prog-body">
-            <h3 class="prog-title">Strength</h3>
-            <p class="prog-desc">Progressive resistance using bodyweight and light dumbbells. Safe, scalable, effective.</p>
-          </div>
-        </li>
-        <li>
-          <span class="prog-num">03</span>
-          <div class="prog-body">
-            <h3 class="prog-title">Flexibility</h3>
-            <p class="prog-desc">Mobility flows designed to open tight hips and shoulders from long desk days.</p>
-          </div>
-        </li>
-        <li>
-          <span class="prog-num">04</span>
-          <div class="prog-body">
-            <h3 class="prog-title">Joint Care</h3>
-            <p class="prog-desc">Physio-informed movement to gently manage and relieve back, knee, and neck pain.</p>
-          </div>
-        </li>
-      </ul>
-    </div>
-  </section>
+<h1>Live fitness classes for women</h1>
+<p class="lede">Train at home with Sajida Manzoor, a certified fitness trainer. Beginners welcome.</p>
 
-  <!-- TRAINER -->
-  <section id="trainer" class="section">
-    <div class="wrap trainer-grid">
-      <div class="trainer-copy">
-        <p class="eyebrow">Your Coach</p>
-        <h2>Sajida Manzoor</h2>
-        <p>A certified female trainer who has spent years coaching women online. She specializes in helping beginners, mothers returning to fitness, and those managing joint pain.</p>
-        <p>Her approach is modest, private, and entirely focused on sustainable progress.</p>
-        <div class="trainer-sig">
-          <div class="name">Sajida Manzoor</div>
-          <div class="role">Certified Trainer · Women Only</div>
-        </div>
-      </div>
-      <div class="info-box">
-        <blockquote>“No mirrors, no male staff, no tight clothing. Many women train with their cameras off and still get full voice corrections.”</blockquote>
-        <ul>
-          <li>Fixed daily slot for consistency</li>
-          <li>24-hour replay access</li>
-          <li>Direct WhatsApp support</li>
-        </ul>
-      </div>
-    </div>
-  </section>
+<p class="quick-facts"><strong>Daily, 3:30–4:20 PM PKT</strong><br/>50 minutes · 11,000 PKR/month</p><div class="hero-actions">
+<a class="btn btn-primary" href="https://api.whatsapp.com/send?phone=923219989650&amp;text=Hi%20Sajida,%20I%20want%20to%20start%20my%20free%20trial." rel="noopener noreferrer" target="_blank">
+            Try 3 classes free
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"></path></svg>
+</a>
+</div>
+</div>
+<figure class="hero-art">
+<div class="art-frame">
+<img alt="Illustration of a woman following an online fitness class at home" decoding="async" fetchpriority="high" width="1200" height="896" src="./noorfit.webp">
+</div>
+</figure>
+</div>
+</section><section class="section" id="schedule">
+<div class="wrap"><div class="class-strip"><h2>Train live. Catch up later.</h2><p>Daily 50-minute classes, with a replay available for 24 hours. Your first three classes are free, with no card required.</p></div></div>
+</section>
+<!-- PROGRAMS -->
+<section class="section" id="programs">
+<div class="wrap">
+<div class="section-head">
+<h2>What you’ll work on</h2>
+<p>Classes are kept small so your trainer can correct your form during the session.</p>
+</div>
+<ul class="programs-list">
+<li>
+<div class="prog-body">
+<h3 class="prog-title">Fat Loss</h3>
+<p class="prog-desc">Low-impact conditioning to support fat loss.</p>
+</div>
+</li>
+<li>
+<div class="prog-body">
+<h3 class="prog-title">Strength</h3>
+<p class="prog-desc">Bodyweight exercises and light dumbbells, adjusted to your level.</p>
+</div>
+</li>
+<li>
+<div class="prog-body">
+<h3 class="prog-title">Flexibility</h3>
+<p class="prog-desc">Mobility exercises for tight hips and shoulders.</p>
+</div>
+</li>
+<li>
+<div class="prog-body">
+<h3 class="prog-title">Joint Care</h3>
+<p class="prog-desc">Gentle movement for back, knee and neck discomfort.</p>
+</div>
+</li>
+</ul>
+</div>
+</section>
+<!-- TRAINER -->
+<section class="section" id="trainer">
+<div class="wrap trainer-grid">
+<div class="trainer-copy">
+<h2>Meet Sajida Manzoor</h2>
+<p>Sajida is a certified trainer who coaches women online, including beginners, mothers returning to exercise and women managing joint discomfort.</p>
 
-  <!-- SCHEDULE & TRIAL -->
-  <section id="schedule" class="section">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow">Schedule</p>
-        <h2>One focused hour.</h2>
-        <p>Scheduled around school runs, work, and prayer times.</p>
-      </div>
-      <div class="schedule-grid">
-        <div class="schedule-card">
-          <h3>Daily Class</h3>
-          <p>Consistency is where the results come from.</p>
-          <div class="schedule-time">3:30 – 4:20 PM <span style="font-size:0.85rem; color:var(--text-muted); font-family:'Manrope'; font-weight:500;">PKT</span></div>
-          <p style="font-size:0.9rem;">Missed it? The replay is available for 24 hours.</p>
-        </div>
-        <div class="schedule-card highlight">
-          <h3>3-Day Free Trial</h3>
-          <p>Test the waters. Join the live classes before paying a rupee.</p>
-          <ul style="display:grid; gap:8px; margin:20px 0; font-size:0.9rem; font-weight:500;">
-            <li>✓ Full access to every program</li>
-            <li>✓ Live form correction</li>
-            <li>✓ No card, no commitment</li>
-          </ul>
-          <a href="https://api.whatsapp.com/send?phone=923219989650&text=Hi%20Sajida,%20I%20want%20to%20start%20my%20free%20trial." target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="width:100%;">Start Free Trial</a>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- PRICING -->
-  <section id="pricing" class="section">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow">Pricing</p>
-        <h2>Simple, transparent plans.</h2>
-        <p>Choose the group dynamic or private, one-on-one coaching.</p>
-      </div>
-      <div class="pricing-grid">
-        <div class="price-card">
-          <div class="price-label">Group Classes</div>
-          <div class="price-amount">11,000 <span>PKR / mo</span></div>
-          <p class="price-desc">Small-group live classes with all four programs included.</p>
-          <ul class="price-features">
-            <li>Fat loss, strength, mobility & joint care</li>
-            <li>Daily live sessions</li>
-            <li>24-hour replays</li>
-            <li>Women-only private group</li>
-          </ul>
-          <a href="https://api.whatsapp.com/send?phone=923219989650&text=Hi%20Sajida,%20I%20want%20to%20join%20the%20Group%20Classes." target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-block">Choose Group</a>
-        </div>
-        <div class="price-card featured">
-          <div class="price-label">One-to-One</div>
-          <div class="price-amount">20,000 <span>PKR / mo</span></div>
-          <p class="price-desc">Private coaching with a plan built strictly around your body and goals.</p>
-          <ul class="price-features">
-            <li>Private 1-on-1 sessions</li>
-            <li>Custom plan for your pain points</li>
-            <li>Direct WhatsApp support</li>
-            <li>Flexible timing by appointment</li>
-          </ul>
-          <a href="https://api.whatsapp.com/send?phone=923219989650&text=Hi%20Sajida,%20I%20am%20interested%20in%20One-to-One%20coaching." target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-block">Choose Private</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CONTACT -->
-  <section id="contact" class="contact-section">
-    <div class="wrap contact-grid">
-      <div>
-        <p class="eyebrow">Start Today</p>
-        <h2>Your first three classes are on us.</h2>
-        <p class="lede" style="margin-bottom:16px;">Message us on WhatsApp and we will add you to the next batch. Women only, always.</p>
-        <a href="https://api.whatsapp.com/send?phone=923219989650&text=Hi%20Sajida,%20I%20want%20to%20start%20my%20free%20trial." target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="padding: 14px 24px; font-size: 0.95rem; width:100%;">
+</div>
+<div class="info-box"><h3>Privacy comes first</h3><p>Women-only classes. You can keep your camera off and follow verbal instructions.</p></div>
+</div>
+</section>
+<!-- SCHEDULE & TRIAL -->
+<!-- PRICING -->
+<section class="section" id="pricing">
+<div class="wrap">
+<div class="section-head">
+<h2>Monthly membership</h2>
+<p>Choose group classes or private coaching.</p>
+</div>
+<div class="pricing-grid">
+<div class="price-card">
+<div class="price-label">Group Classes</div>
+<div class="price-amount">11,000 <span>PKR / mo</span></div>
+<p class="price-desc">Small-group live classes with all four programs included.</p>
+<ul class="price-features">
+<li>Fat loss, strength, mobility &amp; joint care</li>
+<li>Daily live sessions</li>
+<li>24-hour replays</li>
+<li>Women-only private group</li>
+</ul>
+<a class="btn btn-outline btn-block" href="https://api.whatsapp.com/send?phone=923219989650&amp;text=Hi%20Sajida,%20I%20want%20to%20join%20the%20Group%20Classes." rel="noopener noreferrer" target="_blank">Choose Group</a>
+</div>
+<div class="price-card">
+<div class="price-label">One-to-One</div>
+<div class="price-amount">20,000 <span>PKR / mo</span></div>
+<p class="price-desc">Private sessions with exercises tailored to your goals.</p>
+<ul class="price-features">
+<li>Private 1-on-1 sessions</li>
+<li>Custom plan for your pain points</li>
+<li>Direct WhatsApp support</li>
+<li>Flexible timing by appointment</li>
+</ul>
+<a class="btn btn-primary btn-block" href="https://api.whatsapp.com/send?phone=923219989650&amp;text=Hi%20Sajida,%20I%20am%20interested%20in%20One-to-One%20coaching." rel="noopener noreferrer" target="_blank">Choose Private</a>
+</div>
+</div>
+</div>
+</section>
+<!-- CONTACT -->
+<section class="section" id="faq"><div class="wrap"><h2>Before you join</h2><div class="faq-list"><details><summary>Can beginners join?</summary><p>Yes. Sajida works with beginners and exercises can be adjusted to your level.</p></details><details><summary>Do I need to turn on my camera?</summary><p>No. You can follow the trainer’s verbal instructions with your camera off.</p></details><details><summary>What equipment is used?</summary><p>Classes use bodyweight exercises and light dumbbells. Ask Sajida what you need before your first class.</p></details><details><summary>What if I miss a class?</summary><p>The replay is available for 24 hours.</p></details><details><summary>How does the free trial work?</summary><p>Message Sajida on WhatsApp to join three live classes free. No card or commitment is required.</p></details></div></div></section><section class="contact-section" id="contact">
+<div class="wrap contact-grid">
+<div>
+<h2>Try your first three classes free.</h2>
+<p class="lede" style="margin-bottom:16px;color:#EDEAE4">Message Sajida on WhatsApp to join the next batch.</p>
+<a class="btn btn-primary btn-block" href="https://api.whatsapp.com/send?phone=923219989650&amp;text=Hi%20Sajida,%20I%20want%20to%20start%20my%20free%20trial." rel="noopener noreferrer" target="_blank">
           Message on WhatsApp
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </a>
-      </div>
-      <ul class="contact-details">
-        <li><span class="k">WhatsApp</span><a class="v" href="tel:+923219989650">+92 321 9989650</a></li>
-        <li><span class="k">Trainer</span><span class="v">Sajida Manzoor</span></li>
-        <li><span class="k">Schedule</span><span class="v">Daily, 3:30 – 4:20 PM PKT</span></li>
-        <li><span class="k">Trial</span><span class="v">3 Days Free</span></li>
-      </ul>
-    </div>
-  </section>
-</main>
-
-<footer class="site-footer">
-  <div class="wrap foot">
-    <span>© <span id="yr">2026</span> Noor Fit. All rights reserved.</span>
-    <span>Women-only online fitness.</span>
-  </div>
-</footer>
-
-<div class="sticky-cta">
-  <a href="https://api.whatsapp.com/send?phone=923219989650&text=Hi%20Sajida,%20I%20want%20to%20start%20my%20free%20trial." target="_blank" rel="noopener noreferrer" class="btn btn-outline">WhatsApp</a>
-  <a href="#contact" class="btn btn-primary">3-Day Trial</a>
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"></path></svg>
+</a>
 </div>
 
+<p class="contact-number">WhatsApp: <a href="tel:+923219989650">+92 321 9989650</a></p></div>
+</section>
+</main>
+<footer class="site-footer">
+<div class="wrap foot">
+<span>© <span id="yr">2026</span> Noor Fit. All rights reserved.</span>
+<span>Women-only online fitness.</span>
+</div>
+</footer>
+<div class="sticky-cta">
+<a class="btn btn-primary" href="https://api.whatsapp.com/send?phone=923219989650&amp;text=Hi%20Sajida,%20I%20want%20to%20start%20my%20free%20trial." rel="noopener noreferrer" target="_blank">Start free trial</a>
+</div>
 <script>
   (function(){
     var toggle = document.getElementById('navToggle');
