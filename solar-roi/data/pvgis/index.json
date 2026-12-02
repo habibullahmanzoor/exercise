@@ -1,0 +1,125 @@
+{
+  "method": "PVGIS v5.2, hourly average 2015-2020",
+  "sites": [
+    {
+      "slug": "london",
+      "name": "London",
+      "lat": 51.5072,
+      "lon": -0.1276,
+      "elevation": 19,
+      "annualKwhPerKwp": 990.4
+    },
+    {
+      "slug": "birmingham",
+      "name": "Birmingham",
+      "lat": 52.4862,
+      "lon": -1.8904,
+      "elevation": 130,
+      "annualKwhPerKwp": 934.2
+    },
+    {
+      "slug": "nottingham",
+      "name": "Nottingham",
+      "lat": 52.9548,
+      "lon": -1.1581,
+      "elevation": 69,
+      "annualKwhPerKwp": 945.3
+    },
+    {
+      "slug": "norwich",
+      "name": "Norwich",
+      "lat": 52.6309,
+      "lon": 1.2974,
+      "elevation": 20,
+      "annualKwhPerKwp": 1006.1
+    },
+    {
+      "slug": "bristol",
+      "name": "Bristol",
+      "lat": 51.4545,
+      "lon": -2.5879,
+      "elevation": 11,
+      "annualKwhPerKwp": 988
+    },
+    {
+      "slug": "plymouth",
+      "name": "Plymouth",
+      "lat": 50.3755,
+      "lon": -4.1427,
+      "elevation": 30,
+      "annualKwhPerKwp": 1043.1
+    },
+    {
+      "slug": "manchester",
+      "name": "Manchester",
+      "lat": 53.4808,
+      "lon": -2.2426,
+      "elevation": 59,
+      "annualKwhPerKwp": 855.6
+    },
+    {
+      "slug": "leeds",
+      "name": "Leeds",
+      "lat": 53.8008,
+      "lon": -1.5491,
+      "elevation": 49,
+      "annualKwhPerKwp": 913.1
+    },
+    {
+      "slug": "newcastle",
+      "name": "Newcastle",
+      "lat": 54.9783,
+      "lon": -1.6178,
+      "elevation": 59,
+      "annualKwhPerKwp": 921.2
+    },
+    {
+      "slug": "cardiff",
+      "name": "Cardiff",
+      "lat": 51.4816,
+      "lon": -3.1791,
+      "elevation": 17,
+      "annualKwhPerKwp": 992.4
+    },
+    {
+      "slug": "edinburgh",
+      "name": "Edinburgh",
+      "lat": 55.9533,
+      "lon": -3.1883,
+      "elevation": 65,
+      "annualKwhPerKwp": 886.5
+    },
+    {
+      "slug": "glasgow",
+      "name": "Glasgow",
+      "lat": 55.8642,
+      "lon": -4.2518,
+      "elevation": 36,
+      "annualKwhPerKwp": 818
+    },
+    {
+      "slug": "aberdeen",
+      "name": "Aberdeen",
+      "lat": 57.1497,
+      "lon": -2.0943,
+      "elevation": 23,
+      "annualKwhPerKwp": 884.2
+    },
+    {
+      "slug": "inverness",
+      "name": "Inverness",
+      "lat": 57.4778,
+      "lon": -4.2247,
+      "elevation": 22,
+      "annualKwhPerKwp": 795.1
+    },
+    {
+      "slug": "belfast",
+      "name": "Belfast",
+      "lat": 54.5973,
+      "lon": -5.9301,
+      "elevation": 12,
+      "annualKwhPerKwp": 875.9
+    }
+  ]
+}
