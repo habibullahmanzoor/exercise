@@ -52,19 +52,23 @@ a{color:inherit}
   .hero{grid-template-columns:minmax(0,1fr);grid-template-areas:"verdict" "tiles" "rail" "chart"}
 }
 .eyebrow{font-size:12px;color:var(--muted)}
-.headline{display:block;margin-top:10px}
-.lead{display:block;font-size:17px;line-height:1.2;color:var(--body);max-width:34ch}
-/* The city is the one thing worth spotting at a glance, so it carries the accent. */
+/* The verdict is one statement, not a label above a number. */
+.headline{
+  display:block;margin-top:10px;font-size:clamp(24px,2.6vw,34px);font-weight:700;
+  line-height:1.18;color:var(--ink);max-width:30ch;text-wrap:balance;
+}
+.lead{display:inline;font-size:inherit;line-height:inherit;color:var(--ink);max-width:none}
+/* The city is worth spotting, but it is a place, not a button: a marker swipe, no fill. */
 .city{
-  font-weight:700;color:var(--paper);background:var(--ink);
-  border-radius:2px;padding:1px .34em;white-space:nowrap;
+  font-weight:700;color:var(--ink);padding:0 .04em;
+  box-shadow:inset 0 -.28em 0 rgba(15,30,161,.15);
 }
-.payline{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:4px}
+.payline{display:inline;margin:0}
 .payline .num{
-  font-size:clamp(52px,6.5vw,60px);font-weight:700;line-height:1;
-  letter-spacing:.01em;font-variant-numeric:tabular-nums;
+  font-size:1.46em;font-weight:700;line-height:1;
+  letter-spacing:-.005em;font-variant-numeric:tabular-nums;
 }
-.payunit{font-size:22px;line-height:1;color:var(--body);white-space:nowrap}
+.payunit{font-size:1em;line-height:1;color:var(--body);font-weight:400;margin-left:.24em;white-space:nowrap}
 .sub{margin-top:12px;font-size:15px;line-height:1.2;color:var(--body);max-width:52ch}
 .sub b{color:var(--ink);font-weight:700}
 .alt{margin-top:6px;font-size:13px;line-height:1.2;color:var(--body);max-width:54ch}
