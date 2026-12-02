@@ -26,15 +26,13 @@
     return v || fallback;
   }
   var C = {
-    amber: cssVar("--amber", "#F0A03C"),
-    amberSoft: cssVar("--chart-amber-soft", "#C07A2A"),
-    cream: cssVar("--ink", "#F3EFE4"),
-    muted: cssVar("--muted", "#98A093"),
-    faint: cssVar("--faint", "#8B9387"),
-    grid: cssVar("--line", "#272C24"),
-    zero: cssVar("--chart-zero", "#4E5549"),
-    grey: cssVar("--chart-grey", "#5E655B"),
-    green: cssVar("--green", "#5FC79C")
+    ink: cssVar("--ink", "#000000"),
+    body: cssVar("--body", "#5a5e62"),
+    muted: cssVar("--muted", "#b2b2b2"),
+
+    grid: cssVar("--line", "#e5e7eb"),
+    paper: cssVar("--paper", "#ffffff"),
+    bar: cssVar("--muted", "#b2b2b2")
   };
 
   var MONTH_OF_HOUR = (function () {
@@ -66,12 +64,14 @@
   /* ------------------------------------------------------------------ *
    * DOM
    * ------------------------------------------------------------------ */
-  var state = { site: null };
+  var state = { site: null, sites: [], lookup: null };
 
   function el(id) { return document.getElementById(id); }
 
   var els = {
     site: el("site"), siteMeta: el("siteMeta"),
+    postcode: el("postcode"), postcodeBtn: el("postcodeBtn"),
+    postcodeStatus: el("postcodeStatus"), siteDistance: el("siteDistance"),
     size: el("size"), sizeOut: el("sizeOut"), areaOut: el("areaOut"),
     capex: el("capex"), capexOut: el("capexOut"), capexTotalOut: el("capexTotalOut"),
     consumption: el("consumption"), consumptionOut: el("consumptionOut"),
@@ -241,6 +241,8 @@
   function barChart(values, labels, width) {
     var W = Math.max(200, Math.round(width || 720)), H = 230, padL = 6, padR = 6, padT = 24, padB = 30;
     var showValues = W >= 460;
+    // Twelve month labels collide on a phone, so keep every other one.
+    var labelEvery = W < 430 ? 2 : 1;
     var max = Math.max.apply(null, values) || 1;
     var slot = (W - padL - padR) / values.length;
     var plotH = H - padT - padB;
@@ -252,22 +254,25 @@
       var y = H - padB - bh;
       var isPeak = values[i] === max;
       out += '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + w.toFixed(1) +
-        '" height="' + bh.toFixed(1) + '" fill="' + (isPeak ? C.amber : C.amberSoft) + '"></rect>';
+        '" height="' + bh.toFixed(1) + '" fill="' + (isPeak ? C.ink : C.bar) + '"></rect>';
       if (showValues) {
         out += '<text x="' + (x + w / 2).toFixed(1) + '" y="' + (y - 6).toFixed(1) +
-          '" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="10" fill="' + C.muted + '">' +
+          '" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" fill="' + C.body + '">' +
           nf0.format(values[i]) + "</text>";
       }
-      out += '<text x="' + (x + w / 2).toFixed(1) + '" y="' + (H - padB + 15) +
-        '" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="10" fill="' + C.faint + '">' +
-        labels[i] + "</text>";
+      if (i % labelEvery === 0) {
+        out += '<text x="' + (x + w / 2).toFixed(1) + '" y="' + (H - padB + 16) +
+          '" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" fill="' + C.body + '">' +
+          labels[i] + "</text>";
+      }
     }
     out += '<line x1="0" y1="' + (H - padB) + '" x2="' + W + '" y2="' + (H - padB) + '" stroke="' + C.grid + '"></line>';
     return svg(out, W, H, "Monthly generation in kWh");
   }
 
   function cashChart(main, comparison, width) {
-    var W = Math.max(200, Math.round(width || 760)), H = 300, padL = 62, padR = 16, padT = 20, padB = 28;
+    var W = Math.max(200, Math.round(width || 760));
+    var H = W >= 900 ? 340 : 300, padL = 68, padR = 16, padT = 20, padB = 32;
     var series = main.series;
     var all = comparison ? series.concat(comparison.series) : series;
     var min = Math.min.apply(null, all), max = Math.max.apply(null, all);
@@ -283,9 +288,9 @@
     for (i = 0; i < ticks.length; i++) {
       var ty = Y(ticks[i]);
       out += '<line x1="' + padL + '" y1="' + ty.toFixed(1) + '" x2="' + W + '" y2="' + ty.toFixed(1) +
-        '" stroke="' + (ticks[i] === 0 ? C.zero : C.grid) + '"' + (ticks[i] === 0 ? ' stroke-dasharray="4 4"' : "") + "></line>";
+        '" stroke="' + (ticks[i] === 0 ? C.muted : C.grid) + '"' + (ticks[i] === 0 ? ' stroke-dasharray="4 4"' : "") + "></line>";
       out += '<text x="' + (padL - 8) + '" y="' + (ty + 3.5).toFixed(1) +
-        '" text-anchor="end" font-family="IBM Plex Mono,monospace" font-size="10" fill="' + C.faint + '">' +
+        '" text-anchor="end" font-family="Inter,sans-serif" font-size="12" fill="' + C.body + '">' +
         moneyCompact(ticks[i]) + "</text>";
     }
 
@@ -295,7 +300,7 @@
       for (i = 0; i <= HORIZON; i++) {
         alt += (i === 0 ? "M" : "L") + X(i).toFixed(1) + " " + Y(comparison.series[i]).toFixed(1) + " ";
       }
-      out += '<path d="' + alt + '" fill="none" stroke="' + C.grey + '" stroke-width="1.6" stroke-dasharray="4 3"></path>';
+      out += '<path d="' + alt + '" fill="none" stroke="' + C.body + '" stroke-width="1.4" stroke-dasharray="4 3"></path>';
     }
 
     var line = "", area = "";
@@ -303,20 +308,28 @@
       line += (i === 0 ? "M" : "L") + X(i).toFixed(1) + " " + Y(series[i]).toFixed(1) + " ";
     }
     area = line + "L" + X(HORIZON).toFixed(1) + " " + Y(0).toFixed(1) + " L" + X(0).toFixed(1) + " " + Y(0).toFixed(1) + " Z";
-    out += '<path d="' + area + '" fill="' + C.amber + '" fill-opacity="0.12"></path>';
-    out += '<path d="' + line + '" fill="none" stroke="' + C.amber + '" stroke-width="2.2" stroke-linejoin="round"></path>';
+    out += '<path d="' + area + '" fill="' + C.ink + '" fill-opacity="0.05"></path>';
+    out += '<path d="' + line + '" fill="none" stroke="' + C.ink + '" stroke-width="2" stroke-linejoin="round"></path>';
 
     if (main.payback !== null && isFinite(main.payback)) {
       var px = X(main.payback);
       out += '<line x1="' + px.toFixed(1) + '" y1="' + padT + '" x2="' + px.toFixed(1) + '" y2="' + (H - padB) +
-        '" stroke="' + C.green + '" stroke-dasharray="3 3"></line>';
-      out += '<circle cx="' + px.toFixed(1) + '" cy="' + Y(0).toFixed(1) + '" r="4" fill="' + C.green + '"></circle>';
-      out += '<text x="' + (px + 7).toFixed(1) + '" y="' + (padT + 9) + '" font-family="IBM Plex Mono,monospace" font-size="10" fill="' + C.green + '">payback ' + nf1.format(main.payback) + " yr</text>";
+        '" stroke="' + C.ink + '" stroke-width="1.2"></line>';
+      out += '<circle cx="' + px.toFixed(1) + '" cy="' + Y(0).toFixed(1) + '" r="3.5" fill="' + C.paper + '" stroke="' + C.ink + '" stroke-width="2"></circle>';
+      var label = "payback " + nf1.format(main.payback) + " yr";
+      var lx = px + 8, anchor = "start", labelY = padT + 9;
+      // Keep the annotation inside the plot when payback lands near the right edge;
+      // drop it a row so it never sits on the top axis tick.
+      if (lx + label.length * 6.6 > W - padR) {
+        lx = px - 8; anchor = "end"; labelY = padT + 26;
+        if (lx - label.length * 6.6 < padL) { lx = padL + 2; anchor = "start"; labelY = padT - 6; }
+      }
+      out += '<text x="' + lx.toFixed(1) + '" y="' + labelY + '" text-anchor="' + anchor +
+        '" font-family="Inter,sans-serif" font-size="12" fill="' + C.ink + '">' + label + "</text>";
     }
     [0, 5, 10, 15, 20, 25].forEach(function (t) {
-      out += '<text x="' + X(t).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="10" fill="' + C.faint + '">' + t + "</text>";
+      out += '<text x="' + X(t).toFixed(1) + '" y="' + (H - 10) + '" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" fill="' + C.body + '">' + t + "</text>";
     });
-    out += '<text x="' + (padL - 8) + '" y="' + (H - 8) + '" text-anchor="end" font-family="IBM Plex Mono,monospace" font-size="10" fill="' + C.faint + '">yrs</text>';
     return svg(out, W, H, "Cumulative cash position over 25 years, net of " + money(main.capexTotal) + " capital cost");
   }
 
@@ -329,25 +342,27 @@
     function X(h) { return padL + (h / 23) * plotW; }
     function Y(v) { return padT + (1 - v / max) * plotH; }
 
-    var out = '<text x="' + padL + '" y="13" font-family="IBM Plex Mono,monospace" font-size="10" fill="' + C.muted + '">' + title + "</text>";
+    var out = '<text x="' + padL + '" y="13" font-family="Inter,sans-serif" font-size="12" fill="' + C.body + '">' + title + "</text>";
     [0.25, 0.5, 0.75, 1].forEach(function (f) {
       out += '<line x1="' + padL + '" y1="' + Y(max * f).toFixed(1) + '" x2="' + (W - padR) + '" y2="' + Y(max * f).toFixed(1) + '" stroke="' + C.grid + '"></line>';
     });
-    out += '<line x1="' + padL + '" y1="' + Y(0) + '" x2="' + (W - padR) + '" y2="' + Y(0) + '" stroke="' + C.zero + '"></line>';
+    out += '<line x1="' + padL + '" y1="' + Y(0) + '" x2="' + (W - padR) + '" y2="' + Y(0) + '" stroke="' + C.muted + '"></line>';
 
-    var area = "", line = "";
+    var area = "", pv = "", line = "";
     for (i = 0; i < 24; i++) {
       area += (i === 0 ? "M" : "L") + X(i).toFixed(1) + " " + Y(day.pv[i]).toFixed(1) + " ";
+      pv += (i === 0 ? "M" : "L") + X(i).toFixed(1) + " " + Y(day.pv[i]).toFixed(1) + " ";
       line += (i === 0 ? "M" : "L") + X(i).toFixed(1) + " " + Y(day.load[i]).toFixed(1) + " ";
     }
     area += "L" + X(23).toFixed(1) + " " + Y(0).toFixed(1) + " L" + X(0).toFixed(1) + " " + Y(0).toFixed(1) + " Z";
-    out += '<path d="' + area + '" fill="' + C.amber + '" fill-opacity="0.22"></path>';
-    out += '<path d="' + line + '" fill="none" stroke="' + C.cream + '" stroke-width="1.6" stroke-dasharray="3 2.5"></path>';
+    out += '<path d="' + area + '" fill="' + C.ink + '" fill-opacity="0.06"></path>';
+    out += '<path d="' + pv + '" fill="none" stroke="' + C.ink + '" stroke-width="1.2"></path>';
+    out += '<path d="' + line + '" fill="none" stroke="' + C.body + '" stroke-width="1.4" stroke-dasharray="3 3"></path>';
 
-    out += '<text x="' + (padL - 6) + '" y="' + (Y(max) + 3).toFixed(1) + '" text-anchor="end" font-family="IBM Plex Mono,monospace" font-size="10" fill="' + C.faint + '">' + nf1.format(max) + " kW</text>";
-    out += '<text x="' + (padL - 6) + '" y="' + Y(0) + '" text-anchor="end" font-family="IBM Plex Mono,monospace" font-size="10" fill="' + C.faint + '">0</text>';
+    out += '<text x="' + (padL - 6) + '" y="' + (Y(max) + 3).toFixed(1) + '" text-anchor="end" font-family="Inter,sans-serif" font-size="12" fill="' + C.body + '">' + nf1.format(max) + " kW</text>";
+    out += '<text x="' + (padL - 6) + '" y="' + Y(0) + '" text-anchor="end" font-family="Inter,sans-serif" font-size="12" fill="' + C.body + '">0</text>';
     [0, 6, 12, 18, 23].forEach(function (t) {
-      out += '<text x="' + X(t).toFixed(1) + '" y="' + (H - 6) + '" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="10" fill="' + C.faint + '">' + (t === 23 ? "24h" : String(t).padStart(2, "0")) + "</text>";
+      out += '<text x="' + X(t).toFixed(1) + '" y="' + (H - 6) + '" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" fill="' + C.body + '">' + (t === 23 ? "24h" : String(t).padStart(2, "0")) + "</text>";
     });
     return svg(out, W, H, "Average " + title + " day: solar generation against household load in kW");
   }
@@ -384,12 +399,12 @@
     els.inflationOut.textContent = (s.inflation * 100).toFixed(2).replace(/\.?0+$/, "") + "%/yr";
     els.exportField.classList.toggle("is-hidden", s.netMetering);
     els.netmeteringHint.textContent = s.netMetering
-      ? "Credits capped at your import bill, no cash-out."
-      : "Exports paid at the tariff below.";
+      ? "Credits capped at your import bill, no cash-out"
+      : "Exports paid at the tariff below";
     els.batteryFields.classList.toggle("is-hidden", !s.battery.enabled);
     els.batteryHint.textContent = s.battery.enabled
-      ? "Hourly charge and discharge, 90% round trip."
-      : "Off \u2014 solar-only payback.";
+      ? "Hourly charge and discharge, 90% round trip"
+      : "Off \u2014 solar-only payback";
     els.batteryKwhOut.textContent = nf1.format(s.battery.kwh) + " kWh";
     els.batteryCostOut.textContent = money(s.battery.costPerKwh) + "/kWh";
     els.batteryTotalOut.textContent = money(s.battery.kwh * s.battery.costPerKwh);
@@ -402,6 +417,13 @@
     var c = {}, k;
     for (k in o) { if (Object.prototype.hasOwnProperty.call(o, k)) { c[k] = o[k]; } }
     return c;
+  }
+
+  /** Settings without the site, so two scenarios can be compared for equality. */
+  function signature(o) {
+    var c = clone(o);
+    delete c.site;
+    return JSON.stringify(c);
   }
 
   function toSeg(o) { var c = clone(o); c.netMetering = false; c.exportP = 0.15; return c; }
@@ -463,7 +485,10 @@
           : " Storage is roughly payback-neutral.";
     }
 
-    els.lead.textContent = "A " + nf1.format(s.size) + " kWp roof in " + state.site.site.name + " pays back in";
+    var sizeText = nf1.format(s.size);
+    // "an 8 kWp" and "an 11 kWp" read right; every other step takes "a".
+    var article = /^(8|11|18)/.test(sizeText) ? "An" : "A";
+    els.lead.textContent = article + " " + sizeText + " kWp roof in " + state.site.site.name + " pays back in";
     els.payback.textContent = pb === null ? "25+" : nf1.format(pb);
     els.paybackNote.innerHTML = (pb === null
       ? "Does not recover <b>" + money(m.capexTotal) + "</b> within 25 years at these settings."
@@ -474,7 +499,8 @@
     var policyDelta = (policy.payback !== null && pb !== null) ? policy.payback - pb : null;
     var policyGap = (policyDelta === null || Math.abs(policyDelta) < 0.05) ? "" :
       " (" + (policyDelta >= 0 ? "+" : "\u2212") + nf1.format(Math.abs(policyDelta)) + " yr)";
-    var policyWhy = (policyDelta !== null && policyDelta < -0.5)
+    // The cap explains why metering can hurt, so it only belongs under "if net metering ends".
+    var policyWhy = (s.netMetering && policyDelta !== null && policyDelta < -0.5)
       ? " Credits are capped at your import bill, so surplus generation earns nothing."
       : "";
     els.altLine.innerHTML = (s.netMetering ? "If net metering ends" : "With net metering restored") +
@@ -492,11 +518,6 @@
 
     // Scenario table. The baseline row reuses the model already computed above.
     var basePb = pb;
-    function signature(o) {
-      var c = clone(o);
-      delete c.site;
-      return JSON.stringify(c);
-    }
     var baseSig = signature(s);
     var scenarios = scenariosFor(s).map(function (sc) {
       var applied = sc.base ? s : sc.apply(s);
@@ -560,7 +581,7 @@
     // Provenance
     var site = state.site;
     els.siteMeta.textContent = Math.round(site.annualKwhPerKwp) + " kWh/kWp";
-    els.chipSource.textContent = site.method.radiationDb + " \u00b7 " + site.method.tilt + "\u00b0 / S \u00b7 " + site.method.losses + "% losses";
+    els.chipSource.textContent = site.method.radiationDb + " \u00b7 " + site.method.tilt + "\u00b0 south \u00b7 " + site.method.losses + "% losses";
     els.fetchedNote.textContent = "Source: PVGIS " + site.method.radiationDb + " \u00b7 " + site.method.years +
       " \u00b7 " + site.site.name + " " + site.site.lat.toFixed(2) + "\u00b0, " + site.site.lon.toFixed(2) +
       "\u00b0 \u00b7 fetched " + site.method.fetched;
@@ -576,7 +597,11 @@
     var timer = controller ? window.setTimeout(function () { controller.abort(); }, timeoutMs || 8000) : null;
     return fetch(url, controller ? { signal: controller.signal } : undefined)
       .then(function (r) {
-        if (!r.ok) { throw new Error("HTTP " + r.status); }
+        if (!r.ok) {
+          var err = new Error("HTTP " + r.status);
+          err.status = r.status;
+          throw err;
+        }
         return r.json();
       })
       .finally(function () { if (timer) { window.clearTimeout(timer); } });
@@ -599,9 +624,133 @@
           });
   }
 
+  /* ------------------------------------------------------------------ *
+   * Postcode lookup (postcodes.io, straight from the browser)
+   * ------------------------------------------------------------------ */
+  var POSTCODE_API = "https://api.postcodes.io";
+
+  function haversineKm(a, b) {
+    var rad = Math.PI / 180, R = 6371;
+    var dLat = (b.lat - a.lat) * rad, dLon = (b.lon - a.lon) * rad;
+    var h = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+      Math.cos(a.lat * rad) * Math.cos(b.lat * rad) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
+    return 2 * R * Math.asin(Math.sqrt(h));
+  }
+
+  function nearestSite(lat, lon) {
+    var best = null, bestKm = Infinity;
+    state.sites.forEach(function (s) {
+      var km = haversineKm({ lat: lat, lon: lon }, { lat: s.lat, lon: s.lon });
+      if (km < bestKm) { bestKm = km; best = s; }
+    });
+    return { site: best, km: bestKm };
+  }
+
+  /** Accepts "M1 1AE", "M11AE" or an outcode such as "SW1A". */
+  function parsePostcode(raw) {
+    var v = String(raw || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+    if (!v) { return null; }
+    if (/^[A-Z]{1,2}[0-9][A-Z0-9]?[0-9][A-Z]{2}$/.test(v)) { return { q: v, outcode: false }; }
+    if (/^[A-Z]{1,2}[0-9][A-Z0-9]?$/.test(v)) { return { q: v, outcode: true }; }
+    return null;
+  }
+
+  function setStatus(message, kind) {
+    els.postcodeStatus.textContent = message;
+    els.postcodeStatus.classList.toggle("is-error", kind === "error");
+    els.postcodeStatus.classList.toggle("is-ok", kind === "ok");
+    els.postcode.setAttribute("aria-invalid", kind === "error" ? "true" : "false");
+  }
+
+  function formatKm(km) {
+    return km < 10 ? nf1.format(km) + " km" : nf0.format(Math.round(km)) + " km";
+  }
+
+  function prettyPostcode(q) {
+    var s = String(q || "").replace(/\s+/g, "").toUpperCase();
+    return s.length > 4 ? s.slice(0, s.length - 3) + " " + s.slice(-3) : s;
+  }
+
+  function clearDistance() {
+    els.siteDistance.textContent = "";
+    els.siteDistance.removeAttribute("title");
+    els.siteDistance.classList.remove("is-stale");
+    state.lookup = null;
+  }
+
+  // Every lookup takes a token: only the newest response may write to the page.
+  var lookupSeq = 0;
+  var pendingLookups = 0;
+
+  // Counted rather than token-guarded, so an override between request and response
+  // still clears the busy state.
+  function setBusy(on) {
+    pendingLookups = Math.max(0, pendingLookups + (on ? 1 : -1));
+    if (pendingLookups > 0) { els.postcodeBtn.setAttribute("aria-busy", "true"); }
+    else { els.postcodeBtn.removeAttribute("aria-busy"); }
+  }
+
+  function lookupPostcode() {
+    var parsed = parsePostcode(els.postcode.value);
+    if (!parsed) {
+      clearDistance();
+      setStatus("That does not look like a UK postcode. Try M1 1AE or SW1A.", "error");
+      return;
+    }
+    var seq = ++lookupSeq;
+    var url = POSTCODE_API + (parsed.outcode ? "/outcodes/" : "/postcodes/") + encodeURIComponent(parsed.q);
+    setBusy(true);
+    setStatus("Looking up " + prettyPostcode(parsed.q) + "\u2026");
+
+    fetchJson(url, 8000)
+      .then(function (json) {
+        if (seq !== lookupSeq) { return; }
+        var res = json.result;
+        if (!res) {
+          clearDistance();
+          setStatus(prettyPostcode(parsed.q) + " is not in the ONS register \u2014 check it and try again.", "error");
+          return;
+        }
+        var label = (parsed.outcode ? res.outcode : res.postcode) || prettyPostcode(parsed.q);
+        var lat = res.latitude, lon = res.longitude;
+        // The Crown Dependencies come back with null coordinates, and isFinite(null) is true,
+        // so check the type as well; 0,0 would otherwise fake a 5,000 km distance.
+        if (typeof lat !== "number" || typeof lon !== "number" || !isFinite(lat) || !isFinite(lon) || (lat === 0 && lon === 0)) {
+          clearDistance();
+          setStatus(label + " is outside Great Britain, so there is no PVGIS site for it.", "error");
+          return;
+        }
+        var hit = nearestSite(lat, lon);
+        if (!hit.site) { throw new Error("no PVGIS sites loaded"); }
+        var km = formatKm(hit.km);
+        var message = label + " \u2192 nearest PVGIS site is " + hit.site.name + ", " + km + " away." +
+          (hit.km > 40 ? " That far out, treat the yield as regional, not local." : "");
+        state.lookup = { q: parsed.q, message: message };
+        els.siteDistance.textContent = km;
+        els.siteDistance.title = label + " \u2192 " + hit.site.name + ", " + km + " away";
+        els.siteDistance.classList.remove("is-stale");
+        setStatus(message, "ok");
+        els.site.value = hit.site.slug;
+        loadSite(hit.site.slug);
+      })
+      .catch(function (err) {
+        if (seq !== lookupSeq) { return; }
+        clearDistance();
+        // Isle of Man postcodes are real but absent from the ONS register, so they 404.
+        var outsideGb = /^(IM|JE|GY)/.test(parsed.q);
+        setStatus(err && err.status === 404
+          ? (outsideGb
+            ? prettyPostcode(parsed.q) + " is outside Great Britain, so there is no PVGIS site for it."
+            : "No such postcode in the ONS register \u2014 check it and try again.")
+          : "Postcode service unavailable \u2014 pick a PVGIS site below.", "error");
+      })
+      .finally(function () { setBusy(false); });
+  }
+
   function init() {
     fetchJson("data/pvgis/index.json")
       .then(function (json) {
+        state.sites = json.sites;
         els.site.innerHTML = json.sites.map(function (s) {
           return '<option value="' + s.slug + '">' + s.name + " \u2014 " + Math.round(s.annualKwhPerKwp) + " kWh/kWp</option>";
         }).join("");
@@ -612,7 +761,7 @@
       .catch(function (err) {
         els.paybackNote.textContent = "Could not load data/pvgis/index.json (" + err.message +
           "). Run `node scripts/fetch-pvgis.mjs`, then serve this folder over HTTP.";
-          });
+      });
   }
 
   /* ------------------------------------------------------------------ *
@@ -630,7 +779,30 @@
   );
   els.netmetering.addEventListener("change", onChange);
   els.battery.addEventListener("change", onChange);
-  els.site.addEventListener("change", function () { loadSite(els.site.value); });
+  els.site.addEventListener("change", function () {
+    lookupSeq += 1; // a manual choice cancels any lookup still in flight
+    clearDistance();
+    setStatus("Snaps to the nearest PVGIS site");
+    loadSite(els.site.value);
+  });
+
+  els.postcodeBtn.addEventListener("click", lookupPostcode);
+  els.postcode.addEventListener("keydown", function (e) {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      lookupPostcode();
+    }
+  });
+
+  // Editing the field after a lookup greys the distance until it is refreshed, and
+  // swaps the sentence so the page never names a postcode the field does not show.
+  els.postcode.addEventListener("input", function () {
+    if (!state.lookup) { return; }
+    var now = parsePostcode(els.postcode.value);
+    var stale = !(now && now.q === state.lookup.q);
+    els.siteDistance.classList.toggle("is-stale", stale);
+    setStatus(stale ? "Field edited \u2014 press Find to refresh the distance." : state.lookup.message, "ok");
+  });
 
   // Charts are drawn at real pixel width, so re-draw them when the layout changes.
   var resizeTimer = null;

@@ -3,23 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0D0F0D">
+<meta name="theme-color" content="#f2f2f2">
 <title>Solar ROI — what a UK rooftop really pays back</title>
 <meta name="description" content="Hourly PVGIS yield for your region, matched to a domestic load profile, run through 25 years of tariff inflation, net metering and battery storage.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
 <header class="topbar">
   <div class="topbar-in">
-    <div class="brand"><span class="mark" aria-hidden="true"></span>SOLAR ROI <span class="sub">UK rooftop payback</span></div>
-    <div class="meta">
-      <span class="pill"><i class="dot" aria-hidden="true"></i>PVGIS hourly</span>
-      <span class="pill" id="chipSource">PVGIS-SARAH2 · 35° / S</span>
-    </div>
+    <div class="brand">Solar ROI</div>
+    <p class="meta" id="chipSource">PVGIS-SARAH2 · 35° south · 14% losses</p>
   </div>
 </header>
 
@@ -27,7 +24,7 @@
   <div class="wrap">
     <section class="hero">
       <div class="verdict">
-        <p class="eyebrow">UK rooftop solar · hourly PVGIS</p>
+        <p class="eyebrow">PVGIS v5.2 · hourly yield</p>
         <h1 class="headline">
           <span class="lead" id="lead">A 4.0 kWp roof in London pays back in</span>
           <span class="payline">
@@ -41,24 +38,36 @@
 
       <div class="tiles">
         <div class="tile">
-          <p class="k">Annual yield</p>
-          <p class="v" id="statYield">—</p>
-          <p class="n" id="statSpecific">kWh/kWp for this site</p>
+          <span class="avatar" aria-hidden="true">☀️</span>
+          <div>
+            <p class="k">Annual yield</p>
+            <p class="v" id="statYield">—</p>
+            <p class="n" id="statSpecific">kWh/kWp for this site</p>
+          </div>
         </div>
         <div class="tile">
-          <p class="k">Self-consumed</p>
-          <p class="v" id="statSelf">—</p>
-          <p class="n" id="statSelfNote">of generation used on site</p>
+          <span class="avatar" aria-hidden="true">🏠</span>
+          <div>
+            <p class="k">Self-consumed</p>
+            <p class="v" id="statSelf">—</p>
+            <p class="n" id="statSelfNote">of generation used on site</p>
+          </div>
         </div>
         <div class="tile">
-          <p class="k">First-year saving</p>
-          <p class="v" id="statSave">—</p>
-          <p class="n" id="statBill">new annual energy bill</p>
+          <span class="avatar" aria-hidden="true">💷</span>
+          <div>
+            <p class="k">First-year saving</p>
+            <p class="v" id="statSave">—</p>
+            <p class="n" id="statBill">new annual energy bill</p>
+          </div>
         </div>
         <div class="tile">
-          <p class="k">Exported</p>
-          <p class="v" id="statExport">—</p>
-          <p class="n" id="statExportNote">credited at the export rate</p>
+          <span class="avatar" aria-hidden="true">⚡</span>
+          <div>
+            <p class="k">Exported</p>
+            <p class="v" id="statExport">—</p>
+            <p class="n" id="statExportNote">credited at the export rate</p>
+          </div>
         </div>
       </div>
 
@@ -78,20 +87,31 @@
         </div>
 
         <div class="field">
-          <label for="site">Location</label>
+          <label for="postcode">UK postcode</label>
+          <div class="postcode-row">
+            <input id="postcode" name="postcode" type="text" inputmode="text" autocomplete="postal-code"
+                   autocapitalize="characters" spellcheck="false" maxlength="12" placeholder="M1 1AE"
+                   aria-describedby="postcodeStatus">
+            <button type="button" id="postcodeBtn">Find</button>
+          </div>
+          <p class="hint" id="postcodeStatus" role="status" aria-live="polite">Snaps to the nearest PVGIS site</p>
+        </div>
+
+        <div class="field">
+          <label for="site">PVGIS site <output class="output" id="siteDistance" for="site"></output></label>
           <select id="site" name="site"></select>
         </div>
 
         <div class="field">
           <label for="size">System size <output class="output" id="sizeOut" for="size">4.0 kWp</output></label>
           <input type="range" id="size" name="size" min="1" max="12" step="0.5" value="4">
-          <p class="hint">About <em id="areaOut">20 m²</em> of roof.</p>
+          <p class="hint">About <em id="areaOut">20 m²</em> of roof</p>
         </div>
 
         <div class="field">
           <label for="capex">Installed cost <output class="output" id="capexOut" for="capex">£1,100/kWp</output></label>
           <input type="range" id="capex" name="capex" min="600" max="2000" step="25" value="1100">
-          <p class="hint">Total <em id="capexTotalOut">£4,400</em> before grants.</p>
+          <p class="hint">Total <em id="capexTotalOut">£4,400</em> before grants</p>
         </div>
 
         <div class="field">
@@ -104,7 +124,7 @@
           <input type="range" id="tariff" name="tariff" min="15" max="45" step="0.5" value="24.5">
         </div>
 
-        <div class="field">
+        <div class="field field-wide">
           <label for="inflation">Energy inflation <output class="output" id="inflationOut" for="inflation">4.0%/yr</output></label>
           <input type="range" id="inflation" name="inflation" min="0" max="10" step="0.25" value="4">
         </div>
@@ -116,7 +136,7 @@
             <input type="checkbox" id="netmetering" checked>
             <span class="track" aria-hidden="true"></span>
             <span>Net metering
-              <small id="netmeteringHint">Exports credited 1:1 against your bill.</small>
+              <small id="netmeteringHint">Exports credited 1:1 against your bill</small>
             </span>
           </label>
         </div>
@@ -131,7 +151,7 @@
             <input type="checkbox" id="battery">
             <span class="track" aria-hidden="true"></span>
             <span>Battery storage
-              <small id="batteryHint">Off — solar-only payback.</small>
+              <small id="batteryHint">Off — solar-only payback</small>
             </span>
           </label>
         </div>
@@ -144,7 +164,7 @@
           <div class="field">
             <label for="batteryCost">Battery cost <output class="output" id="batteryCostOut" for="batteryCost">£450/kWh</output></label>
             <input type="range" id="batteryCost" name="batteryCost" min="250" max="900" step="25" value="450">
-            <p class="hint">Adds <em id="batteryTotalOut">£2,250</em>; replaced once in year 13.</p>
+            <p class="hint">Adds <em id="batteryTotalOut">£2,250</em>; replaced once in year 13</p>
           </div>
         </div>
       </form>
@@ -163,10 +183,10 @@
         <div class="card">
           <div class="card-head">
             <h2>What moves the payback</h2>
-            <p class="note">four futures</p>
+            <p class="note">vs your settings</p>
           </div>
           <table>
-            <caption>Years to payback. Deltas against your settings.</caption>
+            <caption>Years to payback against your settings</caption>
             <thead>
               <tr><th scope="col">Scenario</th><th scope="col" class="num">Payback</th><th scope="col" class="num">vs. yours</th></tr>
             </thead>
@@ -218,6 +238,8 @@
             <p>PVGIS v5.2 (JRC, European Commission), PVGIS-SARAH2 radiation. Every hour of the year is averaged across 2015–2020, the full hourly range this endpoint serves, so the shape is not one lucky summer. Reference system: 1 kWp at 35° tilt, south-facing, 14% system losses, building-mounted. Hourly values are watts per kWp, scaled by your system size — so yield stays linear in kWp, which understates the small losses real larger arrays see.</p>
             <h3>Self-consumption</h3>
             <p>Hour-by-hour balance of PV against a synthetic domestic load (weekday and weekend shapes, seasonal weighting, scaled to your annual consumption). Real metered half-hourly data would move self-consumption by a few points either way; a heat pump or EV would raise it, an office-worker household would lower it.</p>
+            <h3>Postcode</h3>
+            <p>The postcode goes from your browser to postcodes.io (ONS data) and nothing is stored. It resolves to the postcode or outcode centroid, and the planner picks the nearest of the 15 PVGIS sites — the distance shown is straight-line from that centroid to the site, so a rural postcode can be 60 km from its nearest site and will read slightly off. Terrain and local shading are never modelled.</p>
           </div>
           <div>
             <h3>Money</h3>
@@ -238,7 +260,7 @@
 </main>
 
 <footer>
-  <span>Yield: PVGIS v5.2 · JRC European Commission. Prices: illustrative UK 2026.</span>
+  <span>Yield: PVGIS v5.2 · JRC European Commission · prices illustrative UK 2026</span>
   <span id="fetchedNote">Hourly model · 25-year cashflow</span>
 </footer>
 
