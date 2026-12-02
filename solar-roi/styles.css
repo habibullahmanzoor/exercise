@@ -43,16 +43,15 @@ a{color:inherit}
 /* ---------- hero ---------- */
 .hero{
   display:grid;grid-template-columns:minmax(0,1fr) clamp(500px,32vw,580px);
-  grid-template-areas:"verdict rail" "tiles rail" "chart chart";
+  grid-template-areas:"verdict rail" "tiles rail";
   column-gap:48px;row-gap:24px;align-items:start;
-  padding:24px 0 48px;
+  padding:24px 0 32px;
 }
 .verdict{grid-area:verdict;min-width:0}
 .tiles{grid-area:tiles;min-width:0}
 .rail{grid-area:rail;min-width:0}
-.hero-chart{grid-area:chart}
 @media(max-width:1240px){
-  .hero{grid-template-columns:minmax(0,1fr);grid-template-areas:"verdict" "tiles" "rail" "chart"}
+  .hero{grid-template-columns:minmax(0,1fr);grid-template-areas:"verdict" "tiles" "rail"}
 }
 .eyebrow{font-size:12px;color:var(--muted)}
 /* The verdict is one statement, not a label above a number. */
@@ -189,14 +188,29 @@ input[type=range]:focus-visible{outline:2px solid var(--navy);outline-offset:4px
 .card-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:24px;flex-wrap:wrap}
 .card h2{font-size:32px;font-weight:700;line-height:1;letter-spacing:.01em}
 .card .note{font-size:12px;line-height:1.2;color:var(--muted);text-align:right}
-.hero-chart{padding:16px 20px 20px}
-.hero-chart .card-head{margin-bottom:10px}
-.chart-sm{grid-column:span 6}
-.side{grid-column:span 6;display:grid;gap:24px;align-content:start;min-width:0}
+.cash-card{grid-column:span 4;padding:16px 20px 20px}
+.cash-card .card-head{margin-bottom:10px}
+/* A three-panel row needs a smaller heading and tighter frame than a full-width card. */
+@media(min-width:1081px){
+  .cash-card,.chart-sm,.side > .card{padding:16px 18px 18px}
+  .cash-card h2,.chart-sm h2,.side > .card h2{font-size:24px}
+  .side > .card .card-head{margin-bottom:16px}
+  .board td.num,.board th.num{width:76px}
+  /* The storage comparison only exists with a battery on; the day charts fill the rest of that row. */
+  .board:has(#compareCard:not(.is-hidden)) .wide{grid-column:span 8}
+}
+/* Three panels share one line; the storage comparison joins the row when it appears. */
+.chart-sm{grid-column:span 4}
+.side{display:contents}
+.side > .card{grid-column:span 4;min-width:0}
 .wide{grid-column:span 12;display:grid;gap:24px;align-content:start;min-width:0}
 .method{grid-column:span 12}
+@media(max-width:1200px){
+  .cash-card,.chart-sm{grid-column:span 6}
+  .side{display:grid;gap:24px;grid-column:span 6;align-content:start;min-width:0}
+}
 @media(max-width:1080px){
-  .chart-sm,.side,.wide{grid-column:span 12}
+  .cash-card,.chart-sm,.side,.wide{grid-column:span 12}
 }
 #dayCharts{display:grid;gap:48px;grid-template-columns:1fr 1fr}
 @media(max-width:680px){#dayCharts{grid-template-columns:1fr}}
@@ -262,5 +276,5 @@ footer{
   .verdict{animation:rise .4s var(--ease) both}
   .tiles{animation:rise .4s var(--ease) .05s both}
   .rail{animation:rise .4s var(--ease) .1s both}
-  .hero-chart{animation:rise .4s var(--ease) .15s both}
+  .cash-card{animation:rise .4s var(--ease) .15s both}
 }

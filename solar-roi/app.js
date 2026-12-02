@@ -245,10 +245,11 @@
   }
 
   function barChart(values, labels, width) {
-    var W = Math.max(200, Math.round(width || 720)), H = 230, padL = 6, padR = 6, padT = 24, padB = 30;
-    var showValues = W >= 460;
+    var W = Math.max(200, Math.round(width || 720));
+    var H = Math.round(Math.min(330, Math.max(230, W * 0.52))), padL = 6, padR = 6, padT = 24, padB = 30;
+    var showValues = W >= 360;
     // Twelve month labels collide on a phone, so keep every other one.
-    var labelEvery = W < 430 ? 2 : 1;
+    var labelEvery = W < 340 ? 2 : 1;
     var max = Math.max.apply(null, values) || 1;
     var slot = (W - padL - padR) / values.length;
     var plotH = H - padT - padB;
