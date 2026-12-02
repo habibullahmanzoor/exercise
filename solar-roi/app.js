@@ -32,7 +32,8 @@
 
     grid: cssVar("--line", "#e5e7eb"),
     paper: cssVar("--paper", "#ffffff"),
-    bar: cssVar("--muted", "#b2b2b2")
+    bar: cssVar("--muted", "#b2b2b2"),
+    navy: cssVar("--navy", "#0f1ea1")
   };
 
   var MONTH_OF_HOUR = (function () {
@@ -259,7 +260,7 @@
       var y = H - padB - bh;
       var isPeak = values[i] === max;
       out += '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + w.toFixed(1) +
-        '" height="' + bh.toFixed(1) + '" fill="' + (isPeak ? C.ink : C.bar) + '"></rect>';
+        '" height="' + bh.toFixed(1) + '" fill="' + (isPeak ? C.navy : C.bar) + '"></rect>';
       if (showValues) {
         out += '<text x="' + (x + w / 2).toFixed(1) + '" y="' + (y - 6).toFixed(1) +
           '" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" fill="' + C.body + '">' +
@@ -313,14 +314,14 @@
       line += (i === 0 ? "M" : "L") + X(i).toFixed(1) + " " + Y(series[i]).toFixed(1) + " ";
     }
     area = line + "L" + X(HORIZON).toFixed(1) + " " + Y(0).toFixed(1) + " L" + X(0).toFixed(1) + " " + Y(0).toFixed(1) + " Z";
-    out += '<path d="' + area + '" fill="' + C.ink + '" fill-opacity="0.05"></path>';
-    out += '<path d="' + line + '" fill="none" stroke="' + C.ink + '" stroke-width="2" stroke-linejoin="round"></path>';
+    out += '<path d="' + area + '" fill="' + C.navy + '" fill-opacity="0.07"></path>';
+    out += '<path d="' + line + '" fill="none" stroke="' + C.navy + '" stroke-width="2" stroke-linejoin="round"></path>';
 
     if (main.payback !== null && isFinite(main.payback)) {
       var px = X(main.payback);
       out += '<line x1="' + px.toFixed(1) + '" y1="' + padT + '" x2="' + px.toFixed(1) + '" y2="' + (H - padB) +
-        '" stroke="' + C.ink + '" stroke-width="1.2"></line>';
-      out += '<circle cx="' + px.toFixed(1) + '" cy="' + Y(0).toFixed(1) + '" r="3.5" fill="' + C.paper + '" stroke="' + C.ink + '" stroke-width="2"></circle>';
+        '" stroke="' + C.navy + '" stroke-width="1.2"></line>';
+      out += '<circle cx="' + px.toFixed(1) + '" cy="' + Y(0).toFixed(1) + '" r="3.5" fill="' + C.paper + '" stroke="' + C.navy + '" stroke-width="2"></circle>';
       var label = "payback " + nf1.format(main.payback) + " yr";
       var lx = px + 8, anchor = "start", labelY = padT + 9;
       // Keep the annotation inside the plot when payback lands near the right edge;
@@ -360,8 +361,8 @@
       line += (i === 0 ? "M" : "L") + X(i).toFixed(1) + " " + Y(day.load[i]).toFixed(1) + " ";
     }
     area += "L" + X(23).toFixed(1) + " " + Y(0).toFixed(1) + " L" + X(0).toFixed(1) + " " + Y(0).toFixed(1) + " Z";
-    out += '<path d="' + area + '" fill="' + C.ink + '" fill-opacity="0.06"></path>';
-    out += '<path d="' + pv + '" fill="none" stroke="' + C.ink + '" stroke-width="1.2"></path>';
+    out += '<path d="' + area + '" fill="' + C.navy + '" fill-opacity="0.08"></path>';
+    out += '<path d="' + pv + '" fill="none" stroke="' + C.navy + '" stroke-width="1.2"></path>';
     out += '<path d="' + line + '" fill="none" stroke="' + C.body + '" stroke-width="1.4" stroke-dasharray="3 3"></path>';
 
     out += '<text x="' + (padL - 6) + '" y="' + (Y(max) + 3).toFixed(1) + '" text-anchor="end" font-family="Inter,sans-serif" font-size="12" fill="' + C.body + '">' + nf1.format(max) + " kW</text>";

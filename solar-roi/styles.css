@@ -7,6 +7,8 @@
   --body:#5a5e62;
   --muted:#b2b2b2;
   --navy:#0f1ea1;
+  --navy-deep:#0b1680;
+  --navy-darker:#081060;
   
 
   --sans:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
@@ -65,7 +67,7 @@ a{color:inherit}
 }
 .payline{display:inline;margin:0}
 .payline .num{
-  font-size:1.46em;font-weight:700;line-height:1;
+  font-size:1.46em;font-weight:700;line-height:1;color:var(--navy);
   letter-spacing:-.005em;font-variant-numeric:tabular-nums;
 }
 .payunit{font-size:1em;line-height:1;color:var(--body);font-weight:400;margin-left:.24em;white-space:nowrap}
@@ -134,12 +136,12 @@ select:hover{border-color:var(--body)}
 .postcode-row input:focus{outline:none;border-color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy)}
 .postcode-row input[aria-invalid="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
 .postcode-row button{
-  flex:0 0 auto;height:36px;padding:0 16px;border:1px solid var(--ink);border-radius:2px;
-  background:var(--ink);color:var(--paper);font:700 14px var(--sans);letter-spacing:.01em;
+  flex:0 0 auto;height:36px;padding:0 16px;border:1px solid var(--navy);border-radius:2px;
+  background:var(--navy);color:var(--paper);font:700 14px var(--sans);letter-spacing:.01em;
   cursor:pointer;transition:background-color 150ms var(--ease),border-color 150ms var(--ease);
 }
-.postcode-row button:hover{background:var(--body);border-color:var(--body)}
-.postcode-row button:active{background:#000}
+.postcode-row button:hover{background:var(--navy-deep);border-color:var(--navy-deep)}
+.postcode-row button:active{background:var(--navy-darker);border-color:var(--navy-darker)}
 .postcode-row button[aria-busy="true"]{opacity:.6;cursor:progress}
 #siteDistance:not(:empty){color:var(--ink)}
 #siteDistance.is-stale{color:var(--muted)}
@@ -154,9 +156,9 @@ input[type=range]::-webkit-slider-runnable-track{height:2px;background:var(--lin
 input[type=range]::-moz-range-track{height:2px;background:var(--line);border-radius:0}
 input[type=range]::-webkit-slider-thumb{
   -webkit-appearance:none;appearance:none;width:16px;height:16px;border-radius:9999px;
-  background:var(--ink);border:0;margin-top:-7px;
+  background:var(--navy);border:0;margin-top:-7px;
 }
-input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:9999px;background:var(--ink);border:0}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:9999px;background:var(--navy);border:0}
 input[type=range]:focus-visible{outline:2px solid var(--navy);outline-offset:4px;border-radius:2px}
 
 .switch{display:flex;align-items:flex-start;gap:10px;cursor:pointer;font-size:14px;line-height:1.2}
@@ -200,7 +202,7 @@ input[type=range]:focus-visible{outline:2px solid var(--navy);outline-offset:4px
 svg{display:block;width:100%;height:auto;overflow:visible}
 .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;line-height:1.2;color:var(--body);margin-top:12px}
 .legend span{display:inline-flex;align-items:center;gap:8px}
-.sw{width:16px;height:2px;display:block;background:var(--ink)}
+.sw{width:16px;height:2px;display:block;background:var(--navy)}
 .sw.line{background:none;border-top:1.5px dashed var(--body);height:0}
 .sw.alt{background:none;border-top:1.5px dashed var(--body);height:0}
 
