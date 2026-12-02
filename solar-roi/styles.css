@@ -41,8 +41,8 @@ a{color:inherit}
 .hero{
   display:grid;grid-template-columns:minmax(0,1fr) 520px;
   grid-template-areas:"verdict rail" "tiles rail" "chart chart";
-  column-gap:48px;row-gap:48px;align-items:start;
-  padding:48px 0 64px;
+  column-gap:48px;row-gap:24px;align-items:start;
+  padding:24px 0 48px;
 }
 .verdict{grid-area:verdict;min-width:0}
 .tiles{grid-area:tiles;min-width:0}
@@ -52,17 +52,22 @@ a{color:inherit}
   .hero{grid-template-columns:minmax(0,1fr);grid-template-areas:"verdict" "tiles" "rail" "chart"}
 }
 .eyebrow{font-size:12px;color:var(--muted)}
-.headline{display:block;margin-top:24px}
-.lead{display:block;font-size:18px;line-height:1.2;color:var(--body);max-width:30ch}
-.payline{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-top:8px}
+.headline{display:block;margin-top:10px}
+.lead{display:block;font-size:17px;line-height:1.2;color:var(--body);max-width:34ch}
+/* The city is the one thing worth spotting at a glance, so it carries the accent. */
+.city{
+  font-weight:700;color:var(--paper);background:var(--ink);
+  border-radius:2px;padding:1px .34em;white-space:nowrap;
+}
+.payline{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:4px}
 .payline .num{
-  font-size:clamp(64px,9vw,96px);font-weight:700;line-height:1;
+  font-size:clamp(52px,6.5vw,60px);font-weight:700;line-height:1;
   letter-spacing:.01em;font-variant-numeric:tabular-nums;
 }
-.payunit{font-size:32px;line-height:1;color:var(--body);white-space:nowrap}
-.sub{margin-top:24px;font-size:16px;line-height:1.2;color:var(--body);max-width:50ch}
+.payunit{font-size:22px;line-height:1;color:var(--body);white-space:nowrap}
+.sub{margin-top:12px;font-size:15px;line-height:1.2;color:var(--body);max-width:52ch}
 .sub b{color:var(--ink);font-weight:700}
-.alt{margin-top:10px;font-size:14px;line-height:1.2;color:var(--body);max-width:52ch}
+.alt{margin-top:6px;font-size:13px;line-height:1.2;color:var(--body);max-width:54ch}
 .alt b{color:var(--ink);font-weight:700}
 
 /* ---------- stat tiles ---------- */
@@ -70,43 +75,44 @@ a{color:inherit}
   display:grid;grid-template-columns:1fr 1fr;gap:1px;
   background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;
 }
-.tile{display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px;padding:24px;background:var(--paper)}
-@media(max-width:640px){.tile{grid-template-columns:1fr;gap:6px;padding:20px}}
+.tile{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;padding:12px 14px;background:var(--paper)}
+@media(max-width:640px){.tile{grid-template-columns:1fr;gap:4px;padding:10px 12px}.avatar{width:24px;height:24px;font-size:12px}.tile .v{font-size:22px}}
 .avatar{
-  width:40px;height:40px;border-radius:9999px;background:var(--paper);border:1px solid var(--line);
-  display:flex;align-items:center;justify-content:center;font-size:18px;line-height:1;
+  width:28px;height:28px;border-radius:9999px;background:var(--paper);border:1px solid var(--line);
+  display:flex;align-items:center;justify-content:center;font-size:14px;line-height:1;
 }
 .tile .k{font-size:12px;line-height:1.2;color:var(--body)}
 .tile .v{
-  font-size:32px;font-weight:700;line-height:1;margin-top:8px;
+  font-size:24px;font-weight:700;line-height:1;margin-top:5px;
   letter-spacing:.01em;font-variant-numeric:tabular-nums;
 }
-.tile .n{font-size:12px;line-height:1.2;color:var(--body);margin-top:8px}
-@media(max-width:560px){.tiles{grid-template-columns:1fr}}
+.tile .n{font-size:11px;line-height:1.2;color:var(--body);margin-top:4px}
+.tile .n b{color:var(--ink);font-weight:700}
+@media(max-width:380px){.tiles{grid-template-columns:1fr}.avatar{width:28px;height:28px;font-size:14px}}
 
 /* ---------- control card ---------- */
 .rail{
-  background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:24px;
+  background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px 20px;
   display:grid;grid-template-columns:1fr 1fr;column-gap:24px;align-items:start;
 }
 .rail-head,.rule,.field-wide{grid-column:1 / -1}
 #batteryFields{display:contents}
 @media(max-width:360px){.switch small{margin-top:2px}}
 @media(max-width:680px){.rail{display:block}}
-.rail-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:24px}
+.rail-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:10px}
 .rail-head h2{font-size:18px;font-weight:700;line-height:1}
 .rail-head .yield{font-size:12px;color:var(--body);font-variant-numeric:tabular-nums}
-.field{margin-bottom:20px;min-width:0}
+.field{margin-bottom:8px;min-width:0}
 .field:last-child{margin-bottom:0}
 .field>label{
   display:flex;align-items:baseline;justify-content:space-between;gap:10px;
-  font-size:14px;line-height:1.2;margin-bottom:10px;
+  font-size:14px;line-height:1.2;margin-bottom:4px;
 }
 .output{font-size:14px;color:var(--body);white-space:nowrap;font-variant-numeric:tabular-nums}
-.hint{font-size:12px;line-height:1.2;color:var(--body);margin-top:8px}
+.hint{font-size:12px;line-height:1.2;color:var(--body);margin-top:3px}
 .hint em{font-style:normal;color:var(--ink)}
 select{
-  width:100%;max-width:100%;height:40px;font:400 14px var(--sans);letter-spacing:.01em;
+  width:100%;max-width:100%;height:36px;font:400 14px var(--sans);letter-spacing:.01em;
   color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:2px;
   padding:0 32px 0 12px;appearance:none;
   background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%235a5e62' stroke-width='1.2'/%3E%3C/svg%3E");
@@ -115,7 +121,7 @@ select{
 select:hover{border-color:var(--body)}
 .postcode-row{display:flex;gap:10px}
 .postcode-row input{
-  flex:1 1 auto;min-width:0;height:40px;font:400 14px var(--sans);letter-spacing:.01em;
+  flex:1 1 auto;min-width:0;height:36px;font:400 14px var(--sans);letter-spacing:.01em;
   color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:2px;
   padding:0 12px;text-transform:uppercase;
 }
@@ -124,7 +130,7 @@ select:hover{border-color:var(--body)}
 .postcode-row input:focus{outline:none;border-color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy)}
 .postcode-row input[aria-invalid="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
 .postcode-row button{
-  flex:0 0 auto;height:40px;padding:0 16px;border:1px solid var(--ink);border-radius:2px;
+  flex:0 0 auto;height:36px;padding:0 16px;border:1px solid var(--ink);border-radius:2px;
   background:var(--ink);color:var(--paper);font:700 14px var(--sans);letter-spacing:.01em;
   cursor:pointer;transition:background-color 150ms var(--ease),border-color 150ms var(--ease);
 }
@@ -137,7 +143,7 @@ select:hover{border-color:var(--body)}
 .hint.is-ok{color:var(--body)}
 
 input[type=range]{
-  -webkit-appearance:none;appearance:none;width:100%;height:24px;
+  -webkit-appearance:none;appearance:none;width:100%;height:18px;
   background:transparent;cursor:pointer;display:block;
 }
 input[type=range]::-webkit-slider-runnable-track{height:2px;background:var(--line);border-radius:0}
@@ -163,8 +169,8 @@ input[type=range]:focus-visible{outline:2px solid var(--navy);outline-offset:4px
 .switch input:checked + .track{background:var(--navy);border-color:var(--navy)}
 .switch input:checked + .track::after{transform:translateX(18px);background:var(--paper)}
 .switch input:focus-visible + .track{outline:2px solid var(--navy);outline-offset:2px}
-.switch small{display:block;font-weight:400;color:var(--body);font-size:12px;margin-top:4px;line-height:1.2}
-.rule{height:1px;background:var(--line);margin:24px 0}
+.switch small{display:block;font-weight:400;color:var(--body);font-size:12px;margin-top:2px;line-height:1.2}
+.rule{height:1px;background:var(--line);margin:8px 0}
 .is-hidden{display:none !important}
 
 /* ---------- cards & board ---------- */
@@ -176,7 +182,8 @@ input[type=range]:focus-visible{outline:2px solid var(--navy);outline-offset:4px
 .card-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:24px;flex-wrap:wrap}
 .card h2{font-size:32px;font-weight:700;line-height:1;letter-spacing:.01em}
 .card .note{font-size:12px;line-height:1.2;color:var(--muted);text-align:right}
-.hero-chart{padding-bottom:24px}
+.hero-chart{padding:16px 20px 20px}
+.hero-chart .card-head{margin-bottom:10px}
 .chart-sm{grid-column:span 6}
 .side{grid-column:span 6;display:grid;gap:24px;align-content:start;min-width:0}
 .wide{grid-column:span 12;display:grid;gap:24px;align-content:start;min-width:0}

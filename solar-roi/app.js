@@ -60,6 +60,11 @@
   function kwh(v) { return nf0.format(v) + " kWh"; }
   function pct(v) { return Math.round(v * 100) + "%"; }
   function yrs(v) { return Number.isFinite(v) ? nf1.format(v) : "25+"; }
+  function esc(v) {
+    return String(v).replace(/[&<>\"]/g, function (c) {
+      return c === "&" ? "&amp;" : c === "<" ? "&lt;" : c === ">" ? "&gt;" : "&quot;";
+    });
+  }
 
   /* ------------------------------------------------------------------ *
    * DOM
@@ -272,7 +277,7 @@
 
   function cashChart(main, comparison, width) {
     var W = Math.max(200, Math.round(width || 760));
-    var H = W >= 900 ? 340 : 300, padL = 68, padR = 16, padT = 20, padB = 32;
+    var H = W >= 900 ? 320 : 300, padL = 68, padR = 16, padT = 20, padB = 32;
     var series = main.series;
     var all = comparison ? series.concat(comparison.series) : series;
     var min = Math.min.apply(null, all), max = Math.max.apply(null, all);
@@ -488,7 +493,8 @@
     var sizeText = nf1.format(s.size);
     // "an 8 kWp" and "an 11 kWp" read right; every other step takes "a".
     var article = /^(8|11|18)/.test(sizeText) ? "An" : "A";
-    els.lead.textContent = article + " " + sizeText + " kWp roof in " + state.site.site.name + " pays back in";
+    els.lead.innerHTML = article + " " + sizeText + " kWp roof in <b class=\"city\">" +
+      esc(state.site.site.name) + "</b> pays back in";
     els.payback.textContent = pb === null ? "25+" : nf1.format(pb);
     els.paybackNote.innerHTML = (pb === null
       ? "Does not recover <b>" + money(m.capexTotal) + "</b> within 25 years at these settings."
@@ -507,7 +513,7 @@
       ": <b>" + yrs(policy.payback) + " years</b>" + policyGap + "." + policyWhy;
 
     els.statYield.textContent = kwh(m.pv);
-    els.statSpecific.textContent = "kWh/kWp for " + state.site.site.name;
+    els.statSpecific.innerHTML = "kWh/kWp for <b>" + esc(state.site.site.name) + "</b>";
     els.statSelf.textContent = pct(m.selfShare);
     els.statSelfNote.textContent = kwh(m.self) + " of " + kwh(m.pv);
     els.statSave.textContent = money(m.firstYearSaving) + "/yr";
