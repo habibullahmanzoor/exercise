@@ -3,346 +3,66 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#F5F2EB">
-<title>Solar ROI — UK rooftop payback model</title>
-<meta name="description" content="Hourly PVGIS yield for your region, matched to a domestic load profile, run through 25 years of tariff inflation — including what happens when net metering ends.">
+<meta name="theme-color" content="#0D0F0D">
+<title>Solar ROI — what a UK rooftop really pays back</title>
+<meta name="description" content="Hourly PVGIS yield for your region, matched to a domestic load profile, run through 25 years of tariff inflation, net metering and battery storage.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-:root{
-  --paper:#F5F2EB;
-  --panel:#FFFDF8;
-  --ink:#15171B;
-  --muted:#5B6068;
-  --line:#DCD7CA;
-  --line-soft:#E8E4D9;
-  --amber:#B8541A;
-  --amber-soft:#EBD3BE;
-  --green:#1C5A46;
-  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
-}
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{
-  margin:0;background:var(--paper);color:var(--ink);
-  font:16px/1.55 Manrope,system-ui,-apple-system,Segoe UI,sans-serif;
-  -webkit-font-smoothing:antialiased;
-}
-h1,h2,h3,p,figure{margin:0}
-ul{margin:0;padding:0;list-style:none}
-.wrap{width:min(100% - 36px,1180px);margin-inline:auto}
-#dayCharts{display:grid;gap:18px}
-@media(min-width:760px){#dayCharts{grid-template-columns:1fr 1fr}}
-a{color:inherit}
-:focus-visible{outline:2px solid var(--green);outline-offset:3px}
-
-/* ---------- header ---------- */
-.top{border-bottom:1px solid var(--line);background:var(--paper);position:sticky;top:0;z-index:10}
-.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:58px}
-.brand{display:flex;align-items:center;gap:9px;font-weight:800;letter-spacing:.1em;font-size:.82rem;white-space:nowrap}
-.mark{width:9px;height:9px;background:var(--amber);display:block}
-.brand-sub{font-weight:500;letter-spacing:.02em;color:var(--muted);text-transform:none;font-size:.8rem}
-@media(max-width:640px){.brand-sub{display:none}}
-.chips{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
-.chip{
-  font:500 .68rem/1 var(--mono);letter-spacing:.02em;color:var(--muted);
-  border:1px solid var(--line);border-radius:2px;padding:5px 7px;background:rgba(255,255,255,.5);
-}
-
-/* ---------- intro ---------- */
-.intro{padding:44px 0 26px;display:grid;gap:14px}
-.kicker{font:500 .7rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--amber)}
-h1{font-size:clamp(1.95rem,4.6vw,3.05rem);line-height:1.08;letter-spacing:-.038em;font-weight:800;max-width:24ch}
-.lede{max-width:66ch;color:var(--muted);font-size:1rem}
-.lede strong{color:var(--ink);font-weight:600}
-
-/* ---------- layout ---------- */
-.layout{display:grid;gap:18px;padding-bottom:8px}
-@media(min-width:1000px){
-  .layout{grid-template-columns:352px minmax(0,1fr);gap:34px;align-items:start}
-  .controls{position:sticky;top:74px}
-}
-.panel{background:var(--panel);border:1px solid var(--line);padding:18px}
-.controls-title{font:600 .72rem/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:16px}
-
-/* ---------- fields ---------- */
-.field{margin-bottom:17px}
-.field:last-child{margin-bottom:0}
-.field>label,.field>.lab{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:.82rem;font-weight:700;margin-bottom:7px}
-.output{font:500 .82rem/1 var(--mono);color:var(--amber);white-space:nowrap}
-.hint{font-size:.72rem;line-height:1.45;color:var(--muted);margin-top:6px}
-.hint em{font-style:normal;color:var(--ink);font-weight:600}
-select{
-  width:100%;font:500 .88rem var(--mono);color:var(--ink);background:var(--paper);
-  border:1px solid var(--line);border-radius:2px;padding:9px 10px;appearance:none;
-  background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);
-  background-position:calc(100% - 16px) 16px,calc(100% - 11px) 16px;
-  background-size:5px 5px,5px 5px;background-repeat:no-repeat;cursor:pointer;
-}
-input[type=range]{
-  -webkit-appearance:none;appearance:none;width:100%;height:22px;background:transparent;cursor:pointer;display:block;
-}
-input[type=range]::-webkit-slider-runnable-track{height:2px;background:var(--line);border-radius:2px}
-input[type=range]::-moz-range-track{height:2px;background:var(--line);border-radius:2px}
-input[type=range]::-webkit-slider-thumb{
-  -webkit-appearance:none;appearance:none;width:15px;height:15px;border-radius:50%;
-  background:var(--ink);border:3px solid var(--panel);box-shadow:0 0 0 1px var(--ink);margin-top:-7px;
-}
-input[type=range]::-moz-range-thumb{
-  width:15px;height:15px;border-radius:50%;background:var(--ink);border:3px solid var(--panel);box-shadow:0 0 0 1px var(--ink);
-}
-input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 1px var(--ink),0 0 0 4px rgba(28,90,70,.35)}
-
-/* switch */
-.switch{display:flex;align-items:flex-start;gap:10px;cursor:pointer;font-size:.82rem;font-weight:700;line-height:1.35}
-.switch input{position:absolute;opacity:0;width:34px;height:20px;margin:0}
-.track{
-  flex:none;width:34px;height:20px;border-radius:20px;background:#E6E1D4;border:1px solid var(--line);
-  position:relative;transition:background .15s ease,border-color .15s ease;margin-top:1px;
-}
-.track::after{
-  content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;
-  background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2);transition:transform .15s ease;
-}
-.switch input:checked + .track{background:var(--green);border-color:var(--green)}
-.switch input:checked + .track::after{transform:translateX(14px)}
-.switch input:focus-visible + .track{outline:2px solid var(--green);outline-offset:2px}
-.switch small{display:block;font-weight:500;color:var(--muted);font-size:.72rem;margin-top:2px}
-.is-hidden{display:none !important}
-.divider{height:1px;background:var(--line-soft);margin:18px 0}
-
-/* ---------- results ---------- */
-.results{min-width:0;display:grid;gap:14px}
-.headline{background:var(--ink);color:#F7F4EC;padding:20px 20px 18px;display:grid;gap:4px}
-.headline .kicker{color:#E6B27F}
-.big{font:600 clamp(2.6rem,7vw,3.9rem)/1 var(--mono);letter-spacing:-.05em;color:#F2E3CE;display:flex;align-items:baseline;gap:10px}
-.big .unit{font:500 .95rem/1 Manrope,sans-serif;letter-spacing:0;color:#C9C4B8;text-transform:uppercase}
-.headline .sub{font-size:.8rem;color:#BFBAAE;max-width:52ch}
-.headline .sub b{color:#F7F4EC;font-weight:600}
-
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line)}
-@media(min-width:560px){.stats{grid-template-columns:repeat(3,1fr)}}
-.stat{background:var(--panel);padding:13px 14px}
-.stat .k{font:500 .64rem/1.2 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
-.stat .v{font:600 1.05rem/1.15 var(--mono);letter-spacing:-.02em}
-.stat .n{font-size:.71rem;color:var(--muted);margin-top:4px;line-height:1.35}
-.pos{color:var(--green)}
-.neg{color:var(--amber)}
-
-.card{background:var(--panel);border:1px solid var(--line);padding:16px 16px 12px}
-.card-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:10px;flex-wrap:wrap}
-.card h2{font-size:.95rem;font-weight:700;letter-spacing:-.01em}
-.card .note{font:400 .7rem var(--mono);color:var(--muted)}
-svg{display:block;width:100%;height:auto;overflow:visible}
-.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:.72rem;color:var(--muted);margin-top:8px}
-.legend span{display:inline-flex;align-items:center;gap:6px}
-.sw{width:12px;height:3px;display:block;background:var(--amber)}
-.sw.line{background:var(--ink)}
-.sw.alt{background:#9A9484}
-
-table{width:100%;border-collapse:collapse;font-size:.82rem}
-caption{text-align:left;font-size:.72rem;color:var(--muted);padding-bottom:8px}
-th,td{text-align:left;padding:8px 0;border-bottom:1px solid var(--line-soft);vertical-align:baseline}
-thead th{font:500 .64rem/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line)}
-tbody th{font-weight:600}
-td.num,th.num{text-align:right;font:500 .82rem var(--mono);white-space:nowrap;padding-left:10px}
-tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
-tr.base th,tr.base td{background:rgba(184,84,26,.06)}
-tr.base th{box-shadow:inset 2px 0 0 var(--amber)}
-td .tag{font-size:.64rem;font-family:var(--mono);color:var(--amber);margin-left:6px}
-
-/* method */
-.method{padding:20px 0 40px}
-details{background:var(--panel);border:1px solid var(--line);padding:14px 16px}
-summary{cursor:pointer;font-weight:700;font-size:.86rem;list-style:none;display:flex;justify-content:space-between;gap:12px}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font:400 1.1rem/1 var(--mono);color:var(--muted)}
-details[open] summary::after{content:"−"}
-.method-body{display:grid;gap:16px;margin-top:16px;font-size:.83rem;color:var(--muted)}
-.method-body h3{font-size:.72rem;font-family:var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink);margin-bottom:6px}
-.method-body ul{display:grid;gap:6px;list-style:disc;padding-left:18px}
-.method-body p{max-width:78ch}
-@media(min-width:760px){.method-body{grid-template-columns:1fr 1fr}}
-footer{border-top:1px solid var(--line);padding:16px 0 28px;font-size:.72rem;color:var(--muted);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.status{font-size:.8rem;color:var(--amber);padding:10px 0}
-</style>
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-<header class="top">
-  <div class="wrap topbar">
-    <div class="brand"><span class="mark" aria-hidden="true"></span>SOLAR ROI<span class="brand-sub">/ UK rooftop payback model</span></div>
-    <div class="chips">
-      <span class="chip" id="chipSource">PVGIS-SARAH2 · 35° / S · 14% losses</span>
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand"><span class="mark" aria-hidden="true"></span>SOLAR ROI <span class="sub">UK rooftop payback</span></div>
+    <div class="meta">
+      <span class="pill"><i class="dot" aria-hidden="true"></i>PVGIS hourly</span>
+      <span class="pill" id="chipSource">PVGIS-SARAH2 · 35° / S</span>
     </div>
   </div>
 </header>
 
 <main>
-  <section class="wrap intro">
-    <p class="kicker">Residential solar · UK</p>
-    <h1>What does a rooftop actually pay back?</h1>
-    <p class="lede">Hourly PVGIS yield for your region, matched hour by hour against a domestic load profile, then run through <strong>25 years of bill savings</strong> — including what happens if net metering ends.</p>
-  </section>
-
-  <div class="wrap layout">
-    <!-- ================= CONTROLS ================= -->
-    <form class="panel controls" id="controls" autocomplete="off">
-      <p class="controls-title">Your roof &amp; tariff</p>
-
-      <div class="field">
-        <label for="site">Location <span class="output" id="siteMeta"></span></label>
-        <select id="site" name="site"></select>
-        <p class="hint">PVGIS bankable yield at 35° tilt, south-facing, 14% system losses.</p>
-      </div>
-
-      <div class="field">
-        <label for="size">System size <output class="output" id="sizeOut" for="size">4.0 kWp</output></label>
-        <input type="range" id="size" name="size" min="1" max="12" step="0.5" value="4">
-        <p class="hint">Roughly <em id="areaOut">20 m²</em> of roof (5 m² per kWp).</p>
-      </div>
-
-      <div class="field">
-        <label for="capex">Installed cost <output class="output" id="capexOut" for="capex">£1,100/kWp</output></label>
-        <input type="range" id="capex" name="capex" min="600" max="2000" step="25" value="1100">
-        <p class="hint">Total outlay <em id="capexTotalOut">£4,400</em> before any grant.</p>
-      </div>
-
-      <div class="field">
-        <label for="consumption">Household consumption <output class="output" id="consumptionOut" for="consumption">3,800 kWh/yr</output></label>
-        <input type="range" id="consumption" name="consumption" min="1200" max="12000" step="100" value="3800">
-      </div>
-
-      <div class="field">
-        <label for="tariff">Import tariff <output class="output" id="tariffOut" for="tariff">24.5p/kWh</output></label>
-        <input type="range" id="tariff" name="tariff" min="15" max="45" step="0.5" value="24.5">
-      </div>
-
-      <div class="divider"></div>
-
-      <div class="field">
-        <label class="switch" for="netmetering">
-          <input type="checkbox" id="netmetering" checked>
-          <span class="track" aria-hidden="true"></span>
-          <span>Net metering
-            <small id="netmeteringHint">Exports credited 1:1 against your bill, never paid in cash.</small>
+  <div class="wrap">
+    <section class="hero">
+      <div class="verdict">
+        <p class="eyebrow">UK rooftop solar · hourly PVGIS</p>
+        <h1 class="headline">
+          <span class="lead" id="lead">A 4.0 kWp roof in London pays back in</span>
+          <span class="payline">
+            <span class="num" id="payback">—</span>
+            <span class="payunit">years</span>
           </span>
-        </label>
+        </h1>
+        <p class="sub" id="paybackNote" aria-live="polite" aria-atomic="true">Loading the PVGIS series for this roof…</p>
+        <p class="alt" id="altLine"></p>
       </div>
 
-      <div class="field" id="exportField">
-        <label for="exportrate">Export tariff <output class="output" id="exportrateOut" for="exportrate">15.0p/kWh</output></label>
-        <input type="range" id="exportrate" name="exportrate" min="0" max="30" step="0.5" value="15">
-        <p class="hint">SEG-style rate paid for exported kWh.</p>
-      </div>
-
-      <div class="field">
-        <label for="inflation">Energy price inflation <output class="output" id="inflationOut" for="inflation">4.0%/yr</output></label>
-        <input type="range" id="inflation" name="inflation" min="0" max="10" step="0.25" value="4">
-        <p class="hint">Applied to both import and export rates for 25 years.</p>
-      </div>
-
-      <div class="divider"></div>
-
-      <div class="field">
-        <label class="switch" for="battery">
-          <input type="checkbox" id="battery">
-          <span class="track" aria-hidden="true"></span>
-          <span>Battery storage
-            <small id="batteryHint">Off — payback shown for solar only.</small>
-          </span>
-        </label>
-      </div>
-
-      <div id="batteryFields" class="is-hidden">
-        <div class="field">
-          <label for="batteryKwh">Usable capacity <output class="output" id="batteryKwhOut" for="batteryKwh">5.0 kWh</output></label>
-          <input type="range" id="batteryKwh" name="batteryKwh" min="2" max="20" step="0.5" value="5">
-        </div>
-        <div class="field">
-          <label for="batteryCost">Battery cost <output class="output" id="batteryCostOut" for="batteryCost">£450/kWh</output></label>
-          <input type="range" id="batteryCost" name="batteryCost" min="250" max="900" step="25" value="450">
-          <p class="hint">Adds <em id="batteryTotalOut">£2,250</em>; one replacement in year 13 at half cost.</p>
-        </div>
-      </div>
-
-      <div class="divider"></div>
-      <p class="hint" style="margin:0">Model assumptions: 0.5%/yr panel degradation, no standing charges, no shading or roof-suitability allowance. Method and limits below.</p>
-    </form>
-
-    <!-- ================= RESULTS ================= -->
-    <section class="results" id="results" aria-live="polite">
-      <div class="headline">
-        <p class="kicker">Simple payback</p>
-        <p class="big"><span id="payback">—</span><span class="unit">years</span></p>
-        <p class="sub" id="paybackNote">Loading PVGIS series…</p>
-      </div>
-
-      <div class="stats">
-        <div class="stat">
+      <div class="tiles">
+        <div class="tile">
           <p class="k">Annual yield</p>
           <p class="v" id="statYield">—</p>
           <p class="n" id="statSpecific">kWh/kWp for this site</p>
         </div>
-        <div class="stat">
+        <div class="tile">
           <p class="k">Self-consumed</p>
           <p class="v" id="statSelf">—</p>
           <p class="n" id="statSelfNote">of generation used on site</p>
         </div>
-        <div class="stat">
+        <div class="tile">
           <p class="k">First-year saving</p>
           <p class="v" id="statSave">—</p>
           <p class="n" id="statBill">new annual energy bill</p>
         </div>
-        <div class="stat">
+        <div class="tile">
           <p class="k">Exported</p>
           <p class="v" id="statExport">—</p>
           <p class="n" id="statExportNote">credited at the export rate</p>
         </div>
       </div>
 
-      <div class="card is-hidden" id="compareCard">
-        <div class="card-head">
-          <h2>With vs without storage</h2>
-          <p class="note" id="compareSize">same roof, same tariff</p>
-        </div>
-        <table>
-          <thead>
-            <tr>
-              <th scope="col">Configuration</th>
-              <th scope="col" class="num">Capital</th>
-              <th scope="col" class="num">Payback</th>
-              <th scope="col" class="num">25-yr net</th>
-            </tr>
-          </thead>
-          <tbody id="compareBody"></tbody>
-        </table>
-      </div>
-
-      <div class="card">
-        <div class="card-head">
-          <h2>What moves the payback</h2>
-          <p class="note">same roof, four policy &amp; price futures</p>
-        </div>
-        <table>
-          <caption>Simple payback in years. Deltas are measured against your settings.</caption>
-          <thead>
-            <tr><th scope="col">Scenario</th><th scope="col" class="num">Payback</th><th scope="col" class="num">vs. yours</th></tr>
-          </thead>
-          <tbody id="scenarioBody"></tbody>
-        </table>
-      </div>
-
-      <div class="card">
-        <div class="card-head">
-          <h2>Monthly generation</h2>
-          <p class="note" id="monthlyNote">kWh, year one</p>
-        </div>
-        <div id="monthlyChart"></div>
-      </div>
-
-      <div class="card">
+      <div class="card hero-chart">
         <div class="card-head">
           <h2>Cash position over 25 years</h2>
           <p class="note">cumulative savings net of capital</p>
@@ -351,660 +71,179 @@ footer{border-top:1px solid var(--line);padding:16px 0 28px;font-size:.72rem;col
         <div class="legend" id="cashLegend"></div>
       </div>
 
-      <div class="card">
+      <form class="rail" id="controls" autocomplete="off" aria-label="Roof, tariff and storage assumptions">
+        <div class="rail-head">
+          <h2>Your inputs</h2>
+          <span class="yield" id="siteMeta"></span>
+        </div>
+
+        <div class="field">
+          <label for="site">Location</label>
+          <select id="site" name="site"></select>
+        </div>
+
+        <div class="field">
+          <label for="size">System size <output class="output" id="sizeOut" for="size">4.0 kWp</output></label>
+          <input type="range" id="size" name="size" min="1" max="12" step="0.5" value="4">
+          <p class="hint">About <em id="areaOut">20 m²</em> of roof.</p>
+        </div>
+
+        <div class="field">
+          <label for="capex">Installed cost <output class="output" id="capexOut" for="capex">£1,100/kWp</output></label>
+          <input type="range" id="capex" name="capex" min="600" max="2000" step="25" value="1100">
+          <p class="hint">Total <em id="capexTotalOut">£4,400</em> before grants.</p>
+        </div>
+
+        <div class="field">
+          <label for="consumption">Consumption <output class="output" id="consumptionOut" for="consumption">3,800 kWh/yr</output></label>
+          <input type="range" id="consumption" name="consumption" min="1200" max="12000" step="100" value="3800">
+        </div>
+
+        <div class="field">
+          <label for="tariff">Import tariff <output class="output" id="tariffOut" for="tariff">24.5p/kWh</output></label>
+          <input type="range" id="tariff" name="tariff" min="15" max="45" step="0.5" value="24.5">
+        </div>
+
+        <div class="field">
+          <label for="inflation">Energy inflation <output class="output" id="inflationOut" for="inflation">4.0%/yr</output></label>
+          <input type="range" id="inflation" name="inflation" min="0" max="10" step="0.25" value="4">
+        </div>
+
+        <div class="rule"></div>
+
+        <div class="field">
+          <label class="switch" for="netmetering">
+            <input type="checkbox" id="netmetering" checked>
+            <span class="track" aria-hidden="true"></span>
+            <span>Net metering
+              <small id="netmeteringHint">Exports credited 1:1 against your bill.</small>
+            </span>
+          </label>
+        </div>
+
+        <div class="field is-hidden" id="exportField">
+          <label for="exportrate">Export tariff <output class="output" id="exportrateOut" for="exportrate">15.0p/kWh</output></label>
+          <input type="range" id="exportrate" name="exportrate" min="0" max="30" step="0.5" value="15">
+        </div>
+
+        <div class="field">
+          <label class="switch" for="battery">
+            <input type="checkbox" id="battery">
+            <span class="track" aria-hidden="true"></span>
+            <span>Battery storage
+              <small id="batteryHint">Off — solar-only payback.</small>
+            </span>
+          </label>
+        </div>
+
+        <div id="batteryFields" class="is-hidden">
+          <div class="field">
+            <label for="batteryKwh">Usable capacity <output class="output" id="batteryKwhOut" for="batteryKwh">5.0 kWh</output></label>
+            <input type="range" id="batteryKwh" name="batteryKwh" min="2" max="20" step="0.5" value="5">
+          </div>
+          <div class="field">
+            <label for="batteryCost">Battery cost <output class="output" id="batteryCostOut" for="batteryCost">£450/kWh</output></label>
+            <input type="range" id="batteryCost" name="batteryCost" min="250" max="900" step="25" value="450">
+            <p class="hint">Adds <em id="batteryTotalOut">£2,250</em>; replaced once in year 13.</p>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <section class="board">
+      <div class="card chart-sm">
         <div class="card-head">
-          <h2>Where the kWh go</h2>
-          <p class="note">average day, PV vs household load</p>
+          <h2>Monthly generation</h2>
+          <p class="note">kWh, year one</p>
         </div>
-        <div id="dayCharts">
-          <div id="dayJul"></div>
-          <div id="dayJan"></div>
+        <div id="monthlyChart"></div>
+      </div>
+
+      <div class="side">
+        <div class="card">
+          <div class="card-head">
+            <h2>What moves the payback</h2>
+            <p class="note">four futures</p>
+          </div>
+          <table>
+            <caption>Years to payback. Deltas against your settings.</caption>
+            <thead>
+              <tr><th scope="col">Scenario</th><th scope="col" class="num">Payback</th><th scope="col" class="num">vs. yours</th></tr>
+            </thead>
+            <tbody id="scenarioBody"></tbody>
+          </table>
         </div>
-        <div class="legend">
-          <span><i class="sw" aria-hidden="true"></i>Solar generation</span>
-          <span><i class="sw line" aria-hidden="true"></i>Household load</span>
+
+        <div class="card is-hidden" id="compareCard">
+          <div class="card-head">
+            <h2>With vs without storage</h2>
+            <p class="note" id="compareSize">same roof, same tariff</p>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Configuration</th>
+                <th scope="col" class="num">Capital</th>
+                <th scope="col" class="num">Payback</th>
+                <th scope="col" class="num">25-yr net</th>
+              </tr>
+            </thead>
+            <tbody id="compareBody"></tbody>
+          </table>
         </div>
       </div>
+
+      <div class="wide">
+        <div class="card">
+          <div class="card-head">
+            <h2>Where the kWh go</h2>
+            <p class="note">average day, PV vs household load</p>
+          </div>
+          <div id="dayCharts">
+            <div id="dayJul"></div>
+            <div id="dayJan"></div>
+          </div>
+          <div class="legend">
+            <span><i class="sw" aria-hidden="true"></i>Solar generation</span>
+            <span><i class="sw line" aria-hidden="true"></i>Household load</span>
+          </div>
+        </div>
+      </div>
+
+      <details class="card method">
+        <summary>Method, assumptions &amp; limits</summary>
+        <div class="method-body">
+          <div>
+            <h3>Yield</h3>
+            <p>PVGIS v5.2 (JRC, European Commission), PVGIS-SARAH2 radiation. Every hour of the year is averaged across 2015–2020, the full hourly range this endpoint serves, so the shape is not one lucky summer. Reference system: 1 kWp at 35° tilt, south-facing, 14% system losses, building-mounted. Hourly values are watts per kWp, scaled by your system size — so yield stays linear in kWp, which understates the small losses real larger arrays see.</p>
+            <h3>Self-consumption</h3>
+            <p>Hour-by-hour balance of PV against a synthetic domestic load (weekday and weekend shapes, seasonal weighting, scaled to your annual consumption). Real metered half-hourly data would move self-consumption by a few points either way; a heat pump or EV would raise it, an office-worker household would lower it.</p>
+          </div>
+          <div>
+            <h3>Money</h3>
+            <p>Simple payback, undiscounted, no financing or tax. Import and export rates inflate together; panels degrade 0.5%/yr; 25-year horizon with no inverter replacement. When net metering is on, exports are credited at the import tariff but capped at your import bill — no cash-out — which is how almost every real tariff works.</p>
+            <p>A battery charges from surplus generation and discharges into any shortfall, hour by hour, at 90% round-trip efficiency, with 2%/yr capacity fade and one replacement in year 13 at half the installed cost. It is treated as behind-the-meter only: no export of stored energy and no grid-services revenue.</p>
+            <h3>What this does not model</h3>
+            <ul>
+              <li>Time-of-use tariffs or smart export caps</li>
+              <li>Standing charges, VAT, grants, or roof repair</li>
+              <li>Shading, soiling, pitch/orientation other than 35°/S</li>
+              <li>DNO connection limits and export curtailment</li>
+            </ul>
+          </div>
+        </div>
+      </details>
     </section>
   </div>
-
-  <section class="wrap method">
-    <details>
-      <summary>Method, assumptions &amp; limits</summary>
-      <div class="method-body">
-        <div>
-          <h3>Yield</h3>
-          <p>PVGIS v5.2 (JRC, European Commission), PVGIS-SARAH2 radiation. Every hour of the year is averaged across 2015–2020, the full hourly range this endpoint serves, so the shape is not one lucky summer. Reference system: 1 kWp at 35° tilt, south-facing, 14% system losses, building-mounted. Hourly values are watts per kWp, scaled by your system size — so yield stays linear in kWp, which understates the small losses real larger arrays see.</p>
-          <h3>Self-consumption</h3>
-          <p>Hour-by-hour balance of PV against a synthetic domestic load (weekday and weekend shapes, seasonal weighting, scaled to your annual consumption). Real metered half-hourly data would move self-consumption by a few points either way; a heat pump or EV would raise it, an office-worker household would lower it.</p>
-        </div>
-        <div>
-          <h3>Money</h3>
-          <p>Simple payback, undiscounted, no financing or tax. Import and export rates inflate together; panels degrade 0.5%/yr; 25-year horizon with no inverter replacement. When net metering is on, exports are credited at the import tariff but capped at your import bill — no cash-out — which is how almost every real tariff works.</p>
-          <p>A battery charges from surplus generation and discharges into any shortfall, hour by hour, at 90% round-trip efficiency, with 2%/yr capacity fade and one replacement in year 13 at half the installed cost. It is treated as behind-the-meter only: no export of stored energy and no grid-services revenue.</p>
-          <h3>What this does not model</h3>
-          <ul>
-            <li>Time-of-use tariffs or smart export caps</li>
-            <li>Standing charges, VAT, grants, or roof repair</li>
-            <li>Shading, soiling, pitch/orientation other than 35°/S</li>
-            <li>DNO connection limits and export curtailment</li>
-          </ul>
-        </div>
-      </div>
-    </details>
-  </section>
 </main>
 
-<footer class="wrap">
+<footer>
   <span>Yield: PVGIS v5.2 · JRC European Commission. Prices: illustrative UK 2026.</span>
-  <span id="fetchedNote">Model: hourly balance, 25-year cashflow.</span>
+  <span id="fetchedNote">Hourly model · 25-year cashflow</span>
 </footer>
 
 <noscript><p class="wrap status">This planner needs JavaScript to run the hourly model.</p></noscript>
 
-<script>
-(function () {
-  "use strict";
-
-  /* ------------------------------------------------------------------ *
-   * Constants
-   * ------------------------------------------------------------------ */
-  var DEGRADATION = 0.005;          // array output per year
-  var HORIZON = 25;                 // years
-  var BATTERY_ETA = 0.90;           // round-trip efficiency, charged on the way in
-  var BATTERY_FADE = 0.02;          // usable capacity per year
-  var BATTERY_REPLACE_YEAR = 13;
-  var BATTERY_REPLACE_SHARE = 0.5;  // replacement costs half an installed battery
-  var HOURS = 8760;
-  var MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-  var DAYS = [31,28,31,30,31,30,31,31,30,31,30,31];
-  // Seasonal weighting of household electricity demand (winter heavy).
-  var MONTH_WEIGHT = [1.26,1.18,1.10,1.00,0.92,0.85,0.82,0.84,0.92,1.02,1.12,1.24];
-  // Relative intraday demand shapes, normalised per day at runtime.
-  var WEEKDAY = [0.55,0.50,0.48,0.48,0.55,0.80,1.25,1.45,1.20,1.00,0.95,0.95,1.00,0.95,0.90,0.95,1.20,1.75,1.95,1.85,1.50,1.20,0.90,0.70];
-  var WEEKEND = [0.60,0.55,0.50,0.50,0.55,0.70,0.90,1.15,1.35,1.45,1.40,1.35,1.30,1.20,1.15,1.15,1.30,1.60,1.75,1.70,1.45,1.20,0.95,0.75];
-
-  var MONTH_OF_HOUR = (function () {
-    var a = new Uint8Array(HOURS), h = 0, m, d, k;
-    for (m = 0; m < 12; m++) {
-      for (d = 0; d < DAYS[m]; d++) {
-        for (k = 0; k < 24; k++) { a[h++] = m; }
-      }
-    }
-    return a;
-  })();
-
-  /* ------------------------------------------------------------------ *
-   * Formatting
-   * ------------------------------------------------------------------ */
-  var nf0 = new Intl.NumberFormat("en-GB", { maximumFractionDigits: 0 });
-  var nf1 = new Intl.NumberFormat("en-GB", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-
-  function money(v) { return (v < 0 ? "\u2212\u00a3" : "\u00a3") + nf0.format(Math.abs(Math.round(v))); }
-  function moneyCompact(v) {
-    var a = Math.abs(v);
-    if (a >= 1000) { return (v < 0 ? "\u2212\u00a3" : "\u00a3") + nf1.format(a / 1000) + "k"; }
-    return money(v);
-  }
-  function kwh(v) { return nf0.format(v) + " kWh"; }
-  function pct(v) { return Math.round(v * 100) + "%"; }
-  function yrs(v) { return Number.isFinite(v) ? nf1.format(v) : "25+"; }
-
-  /* ------------------------------------------------------------------ *
-   * State
-   * ------------------------------------------------------------------ */
-  var state = { site: null, sites: [], settings: null };
-
-  var els = {
-    site: document.getElementById("site"),
-    siteMeta: document.getElementById("siteMeta"),
-    size: document.getElementById("size"),
-    sizeOut: document.getElementById("sizeOut"),
-    areaOut: document.getElementById("areaOut"),
-    capex: document.getElementById("capex"),
-    capexOut: document.getElementById("capexOut"),
-    capexTotalOut: document.getElementById("capexTotalOut"),
-    consumption: document.getElementById("consumption"),
-    consumptionOut: document.getElementById("consumptionOut"),
-    tariff: document.getElementById("tariff"),
-    tariffOut: document.getElementById("tariffOut"),
-    netmetering: document.getElementById("netmetering"),
-    netmeteringHint: document.getElementById("netmeteringHint"),
-    exportField: document.getElementById("exportField"),
-    exportrate: document.getElementById("exportrate"),
-    exportrateOut: document.getElementById("exportrateOut"),
-    inflation: document.getElementById("inflation"),
-    inflationOut: document.getElementById("inflationOut"),
-    battery: document.getElementById("battery"),
-    batteryHint: document.getElementById("batteryHint"),
-    batteryFields: document.getElementById("batteryFields"),
-    batteryKwh: document.getElementById("batteryKwh"),
-    batteryKwhOut: document.getElementById("batteryKwhOut"),
-    batteryCost: document.getElementById("batteryCost"),
-    batteryCostOut: document.getElementById("batteryCostOut"),
-    batteryTotalOut: document.getElementById("batteryTotalOut"),
-    payback: document.getElementById("payback"),
-    paybackNote: document.getElementById("paybackNote"),
-    statYield: document.getElementById("statYield"),
-    statSpecific: document.getElementById("statSpecific"),
-    statSelf: document.getElementById("statSelf"),
-    statSelfNote: document.getElementById("statSelfNote"),
-    statSave: document.getElementById("statSave"),
-    statBill: document.getElementById("statBill"),
-    statExport: document.getElementById("statExport"),
-    statExportNote: document.getElementById("statExportNote"),
-    scenarioBody: document.getElementById("scenarioBody"),
-    monthlyChart: document.getElementById("monthlyChart"),
-    cashChart: document.getElementById("cashChart"),
-    cashLegend: document.getElementById("cashLegend"),
-    compareCard: document.getElementById("compareCard"),
-    compareBody: document.getElementById("compareBody"),
-    compareSize: document.getElementById("compareSize"),
-    dayJul: document.getElementById("dayJul"),
-    dayJan: document.getElementById("dayJan"),
-    chipSource: document.getElementById("chipSource"),
-    fetchedNote: document.getElementById("fetchedNote")
-  };
-
-  /* ------------------------------------------------------------------ *
-   * Load profile & financial model
-   * ------------------------------------------------------------------ */
-  var loadCache = { key: null, data: null };
-
-  function buildLoad(annualKwh) {
-    var key = String(annualKwh);
-    if (loadCache.key === key) { return loadCache.data; }
-    var out = new Float64Array(HOURS);
-    var sumW = 0, m, d, k, h = 0;
-    for (m = 0; m < 12; m++) { sumW += MONTH_WEIGHT[m] * DAYS[m]; }
-    for (m = 0; m < 12; m++) {
-      var dayKwh = annualKwh * MONTH_WEIGHT[m] / sumW;
-      for (d = 0; d < DAYS[m]; d++) {
-        var shape = ((d % 7) >= 5) ? WEEKEND : WEEKDAY;
-        var sumShape = 0;
-        for (k = 0; k < 24; k++) { sumShape += shape[k]; }
-        for (k = 0; k < 24; k++) { out[h++] = dayKwh * shape[k] / sumShape; }
-      }
-    }
-    loadCache = { key: key, data: out };
-    return out;
-  }
-
-  /**
-   * One pass over the year. With capacityKwh at 0 this is plain solar;
-   * otherwise surplus charges the battery and any shortfall draws it down.
-   */
-  function simulate(hourlyPv, load, perKwp, capacityKwh, eta) {
-    var pv = 0, self = 0, exported = 0, soc = 0, h;
-    for (h = 0; h < HOURS; h++) {
-      var gen = hourlyPv[h] * perKwp;
-      pv += gen;
-      var surplus = gen - load[h];
-      if (surplus >= 0) {
-        var charge = capacityKwh > 0 ? Math.min(surplus, Math.max(0, capacityKwh - soc)) : 0;
-        soc += charge * eta;
-        self += load[h]; // every kWh of load here came from the roof
-        exported += surplus - charge;
-      } else {
-        var discharge = Math.min(-surplus, soc);
-        soc -= discharge;
-        self += gen + discharge;
-      }
-    }
-    return { pv: pv, self: self, exported: exported };
-  }
-
-  /**
-   * Hourly energy balance for year one, then a 25-year cashflow.
-   * opts: { size, capexPerKwp, consumption, tariffP, exportP, netMetering,
-   *         inflation, battery: { enabled, kwh, costPerKwh }, site }
-   */
-  function model(opts) {
-    var site = opts.site;
-    var load = buildLoad(opts.consumption);
-    var perKwp = opts.size / 1000;
-    var battery = opts.battery && opts.battery.enabled ? opts.battery : null;
-    var exportP = opts.netMetering ? opts.tariffP : opts.exportP;
-
-    var base = simulate(site.hourlyWPerKwp, load, perKwp, 0, BATTERY_ETA);
-    var stored = battery ? simulate(site.hourlyWPerKwp, load, perKwp, battery.kwh, BATTERY_ETA) : base;
-    // Energy the battery moves, which fades with cell age; the array degrades separately.
-    var batterySelf = stored.self - base.self;
-    var batteryExport = stored.exported - base.exported;
-
-    var batteryCost = battery ? battery.kwh * battery.costPerKwh : 0;
-    var capexTotal = opts.size * opts.capexPerKwp + batteryCost;
-    var cum = -capexTotal;
-    var series = [cum];
-    var payback = null;
-    var y, h, savings = 0, prev, firstYearSaving = 0;
-    var hourlyPvKwh = new Float64Array(HOURS);
-    for (h = 0; h < HOURS; h++) { hourlyPvKwh[h] = site.hourlyWPerKwp[h] * perKwp; }
-
-    for (y = 1; y <= HORIZON; y++) {
-      var deg = Math.pow(1 - DEGRADATION, y - 1);
-      var fade = Math.pow(1 - BATTERY_FADE, y - 1);
-      var tariff = opts.tariffP * Math.pow(1 + opts.inflation, y - 1);
-      var rate = exportP * Math.pow(1 + opts.inflation, y - 1);
-      var selfY = (base.self + batterySelf * fade) * deg;
-      var expY = (base.exported + batteryExport * fade) * deg;
-      var impY = opts.consumption - selfY;
-      var credit = expY * rate;
-      // Net metering credits exports against the import bill; it does not pay cash out.
-      if (opts.netMetering) { credit = Math.min(credit, impY * tariff); }
-      savings = selfY * tariff + credit;
-      if (y === 1) { firstYearSaving = savings; }
-      prev = cum;
-      cum += savings;
-      if (battery && y === BATTERY_REPLACE_YEAR) { cum -= batteryCost * BATTERY_REPLACE_SHARE; }
-      series.push(cum);
-      if (payback === null && cum >= 0 && savings > 0) {
-        payback = (y - 1) + (-prev) / savings;
-      }
-    }
-
-    // The bill itself can only be paid down by net metering; an export tariff is income.
-    var importBill = (opts.consumption - stored.self) * opts.tariffP;
-    var billOffset = opts.netMetering ? Math.min(stored.exported * exportP, importBill) : 0;
-    var billWithSolar = importBill - billOffset;
-
-    // Typical-day averages for July (6) and January (0)
-    var days = [0, 6];
-    var dayOut = days.map(function (m) {
-      var pvAvg = new Float64Array(24), loadAvg = new Float64Array(24), n = 0;
-      for (h = 0; h < HOURS; h++) {
-        if (MONTH_OF_HOUR[h] !== m) { continue; }
-        var hr = h % 24;
-        pvAvg[hr] += hourlyPvKwh[h];
-        loadAvg[hr] += load[h];
-        if (hr === 23) { n++; }
-      }
-      for (var k2 = 0; k2 < 24; k2++) { pvAvg[k2] /= n; loadAvg[k2] /= n; }
-      return { month: m, pv: pvAvg, load: loadAvg };
-    });
-
-    return {
-      pv: base.pv, self: stored.self, exported: stored.exported,
-      selfShare: base.pv > 0 ? stored.self / base.pv : 0,
-      capexTotal: capexTotal,
-      batteryCost: batteryCost,
-      batteryGain: batterySelf,
-      payback: payback,
-      net25: cum,
-      series: series,
-      firstYearSaving: firstYearSaving,
-      billWithSolar: billWithSolar,
-      exportRate: exportP,
-      days: { jan: dayOut[0], jul: dayOut[1] }
-    };
-  }
-
-  /* ------------------------------------------------------------------ *
-   * Charts (hand-rolled SVG, no dependencies)
-   * ------------------------------------------------------------------ */
-  function svg(inner, w, h, label) {
-    return '<svg viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="' +
-      String(label).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }) +
-      '" preserveAspectRatio="xMidYMid meet">' + inner + "</svg>";
-  }
-
-  function barChart(values, labels) {
-    var W = 720, H = 210, padL = 6, padR = 6, padT = 24, padB = 30;
-    var max = Math.max.apply(null, values) || 1;
-    var slot = (W - padL - padR) / values.length;
-    var plotH = H - padT - padB;
-    var out = "";
-    for (var i = 0; i < values.length; i++) {
-      var bh = Math.max(1, (values[i] / max) * plotH);
-      var x = padL + i * slot + slot * 0.2;
-      var w = slot * 0.6;
-      var y = H - padB - bh;
-      var isPeak = values[i] === max;
-      out += '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + w.toFixed(1) +
-        '" height="' + bh.toFixed(1) + '" fill="' + (isPeak ? "#B8541A" : "#D8A279") + '"></rect>';
-      out += '<text x="' + (x + w / 2).toFixed(1) + '" y="' + (y - 6).toFixed(1) +
-        '" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="9" fill="#5B6068">' +
-        nf0.format(values[i]) + "</text>";
-      out += '<text x="' + (x + w / 2).toFixed(1) + '" y="' + (H - padB + 15) +
-        '" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="10" fill="#5B6068">' +
-        labels[i] + "</text>";
-    }
-    out += '<line x1="0" y1="' + (H - padB) + '" x2="' + W + '" y2="' + (H - padB) + '" stroke="#DCD7CA"></line>';
-    return svg(out, W, H, "Monthly generation in kWh");
-  }
-
-  function cashChart(main, comparison) {
-    var W = 720, H = 250, padL = 58, padR = 14, padT = 18, padB = 26;
-    var series = main.series;
-    var all = comparison ? series.concat(comparison.series) : series;
-    var min = Math.min.apply(null, all), max = Math.max.apply(null, all);
-    var lo = Math.min(0, min), hi = Math.max(0, max);
-    var span = (hi - lo) || 1;
-    lo -= span * 0.08; hi += span * 0.08;
-    var plotW = W - padL - padR, plotH = H - padT - padB;
-    function X(i) { return padL + (i / HORIZON) * plotW; }
-    function Y(v) { return padT + (hi - v) / (hi - lo) * plotH; }
-    var out = "", i;
-
-    // y grid
-    var ticks = [lo, 0, hi];
-    for (i = 0; i < ticks.length; i++) {
-      var ty = Y(ticks[i]);
-      out += '<line x1="' + padL + '" y1="' + ty.toFixed(1) + '" x2="' + W + '" y2="' + ty.toFixed(1) +
-        '" stroke="' + (ticks[i] === 0 ? "#9A9484" : "#E8E4D9") + '"' + (ticks[i] === 0 ? ' stroke-dasharray="4 4"' : "") + "></line>";
-      out += '<text x="' + (padL - 8) + '" y="' + (ty + 3.5).toFixed(1) +
-        '" text-anchor="end" font-family="IBM Plex Mono,monospace" font-size="9" fill="#5B6068">' +
-        moneyCompact(ticks[i]) + "</text>";
-    }
-    // The no-battery path is context, so it sits behind the live configuration.
-    if (comparison) {
-      var alt = "";
-      for (i = 0; i <= HORIZON; i++) {
-        alt += (i === 0 ? "M" : "L") + X(i).toFixed(1) + " " + Y(comparison.series[i]).toFixed(1) + " ";
-      }
-      out += '<path d="' + alt + '" fill="none" stroke="#9A9484" stroke-width="1.6" stroke-dasharray="4 3"></path>';
-    }
-
-    // area + line
-    var line = "", area = "";
-    for (i = 0; i <= HORIZON; i++) {
-      line += (i === 0 ? "M" : "L") + X(i).toFixed(1) + " " + Y(series[i]).toFixed(1) + " ";
-    }
-    area = line + "L" + X(HORIZON).toFixed(1) + " " + Y(0).toFixed(1) + " L" + X(0).toFixed(1) + " " + Y(0).toFixed(1) + " Z";
-    out += '<path d="' + area + '" fill="#B8541A" fill-opacity="0.10"></path>';
-    out += '<path d="' + line + '" fill="none" stroke="#B8541A" stroke-width="2" stroke-linejoin="round"></path>';
-
-    // payback marker
-    if (main.payback !== null && isFinite(main.payback)) {
-      var px = X(main.payback);
-      out += '<line x1="' + px.toFixed(1) + '" y1="' + padT + '" x2="' + px.toFixed(1) + '" y2="' + (H - padB) +
-        '" stroke="#1C5A46" stroke-dasharray="3 3"></line>';
-      out += '<circle cx="' + px.toFixed(1) + '" cy="' + Y(0).toFixed(1) + '" r="3.5" fill="#1C5A46"></circle>';
-      out += '<text x="' + (px + 6).toFixed(1) + '" y="' + (padT + 9) + '" font-family="IBM Plex Mono,monospace" font-size="9" fill="#1C5A46">payback ' + nf1.format(main.payback) + " yr</text>";
-    }
-    // x ticks
-    [0, 5, 10, 15, 20, 25].forEach(function (t) {
-      out += '<text x="' + X(t).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="9" fill="#5B6068">' + t + "</text>";
-    });
-    out += '<text x="' + (padL - 8) + '" y="' + (H - 8) + '" text-anchor="end" font-family="IBM Plex Mono,monospace" font-size="9" fill="#9A9484">yrs</text>';
-    return svg(out, W, H, "Cumulative cash position over 25 years, net of " + money(main.capexTotal) + " capital cost");
-  }
-
-  function dayChart(day, title) {
-    var W = 720, H = 190, padL = 44, padR = 10, padT = 22, padB = 24;
-    var plotW = W - padL - padR, plotH = H - padT - padB;
-    var max = 0, i;
-    for (i = 0; i < 24; i++) { max = Math.max(max, day.pv[i], day.load[i]); }
-    max = max * 1.12 || 1;
-    function X(h) { return padL + (h / 23) * plotW; }
-    function Y(v) { return padT + (1 - v / max) * plotH; }
-
-    var out = '<text x="' + padL + '" y="12" font-family="IBM Plex Mono,monospace" font-size="9" fill="#5B6068">' + title + "</text>";
-    // gridlines at 25/50/75%
-    [0.25, 0.5, 0.75, 1].forEach(function (f) {
-      out += '<line x1="' + padL + '" y1="' + Y(max * f).toFixed(1) + '" x2="' + (W - padR) + '" y2="' + Y(max * f).toFixed(1) + '" stroke="#EFEBE1"></line>';
-    });
-    out += '<line x1="' + padL + '" y1="' + Y(0) + '" x2="' + (W - padR) + '" y2="' + Y(0) + '" stroke="#DCD7CA"></line>';
-
-    var area = "", line = "";
-    for (i = 0; i < 24; i++) {
-      area += (i === 0 ? "M" : "L") + X(i).toFixed(1) + " " + Y(day.pv[i]).toFixed(1) + " ";
-      line += (i === 0 ? "M" : "L") + X(i).toFixed(1) + " " + Y(day.load[i]).toFixed(1) + " ";
-    }
-    area += "L" + X(23).toFixed(1) + " " + Y(0).toFixed(1) + " L" + X(0).toFixed(1) + " " + Y(0).toFixed(1) + " Z";
-    out += '<path d="' + area + '" fill="#D8A279" fill-opacity="0.55"></path>';
-    out += '<path d="' + line + '" fill="none" stroke="#15171B" stroke-width="1.6" stroke-dasharray="3 2.5"></path>';
-
-    // y label
-    out += '<text x="' + (padL - 6) + '" y="' + (Y(max) + 3).toFixed(1) + '" text-anchor="end" font-family="IBM Plex Mono,monospace" font-size="9" fill="#5B6068">' + nf1.format(max) + " kW</text>";
-    out += '<text x="' + (padL - 6) + '" y="' + Y(0) + '" text-anchor="end" font-family="IBM Plex Mono,monospace" font-size="9" fill="#5B6068">0</text>';
-    [0, 6, 12, 18, 23].forEach(function (t) {
-      out += '<text x="' + X(t).toFixed(1) + '" y="' + (H - 6) + '" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="9" fill="#5B6068">' + (t === 23 ? "24h" : String(t).padStart(2, "0")) + "</text>";
-    });
-    return svg(out, W, H, "Average " + title + " day: solar generation against household load in kW");
-  }
-
-  /* ------------------------------------------------------------------ *
-   * Read settings from the form
-   * ------------------------------------------------------------------ */
-  function readSettings() {
-    return {
-      size: parseFloat(els.size.value),
-      capexPerKwp: parseFloat(els.capex.value),
-      consumption: parseFloat(els.consumption.value),
-      tariffP: parseFloat(els.tariff.value) / 100,
-      exportP: parseFloat(els.exportrate.value) / 100,
-      netMetering: els.netmetering.checked,
-      inflation: parseFloat(els.inflation.value) / 100,
-      battery: {
-        enabled: els.battery.checked,
-        kwh: parseFloat(els.batteryKwh.value),
-        costPerKwh: parseFloat(els.batteryCost.value)
-      },
-      site: state.site
-    };
-  }
-
-  function syncOutputs(s) {
-    els.sizeOut.textContent = nf1.format(s.size) + " kWp";
-    els.areaOut.textContent = Math.round(s.size * 5) + " m\u00b2";
-    els.capexOut.textContent = money(s.capexPerKwp) + "/kWp";
-    els.capexTotalOut.textContent = money(s.size * s.capexPerKwp);
-    els.consumptionOut.textContent = nf0.format(s.consumption) + " kWh/yr";
-    els.tariffOut.textContent = (s.tariffP * 100).toFixed(1) + "p/kWh";
-    els.exportrateOut.textContent = (s.exportP * 100).toFixed(1) + "p/kWh";
-    els.inflationOut.textContent = (s.inflation * 100).toFixed(2).replace(/\.?0+$/, "") + "%/yr";
-    els.exportField.classList.toggle("is-hidden", s.netMetering);
-    els.netmeteringHint.textContent = s.netMetering
-      ? "Exports credited 1:1 against your bill, never paid in cash."
-      : "Exports paid at the export tariff below.";
-    els.batteryFields.classList.toggle("is-hidden", !s.battery.enabled);
-    els.batteryHint.textContent = s.battery.enabled
-      ? "Hourly charge and discharge at 90% round trip."
-      : "Off — payback shown for solar only.";
-    els.batteryKwhOut.textContent = nf1.format(s.battery.kwh) + " kWh";
-    els.batteryCostOut.textContent = money(s.battery.costPerKwh) + "/kWh";
-    els.batteryTotalOut.textContent = money(s.battery.kwh * s.battery.costPerKwh);
-  }
-
-  /* ------------------------------------------------------------------ *
-   * Render
-   * ------------------------------------------------------------------ */
-  function clone(o) {
-    var c = {}, k;
-    for (k in o) { if (Object.prototype.hasOwnProperty.call(o, k)) { c[k] = o[k]; } }
-    return c;
-  }
-
-  function toSeg(o) { var c = clone(o); c.netMetering = false; c.exportP = 0.15; return c; }
-  function toNetMetering(o) { var c = clone(o); c.netMetering = true; return c; }
-  function withoutBattery(o) {
-    var c = clone(o);
-    c.battery = { enabled: false, kwh: 0, costPerKwh: 0 };
-    return c;
-  }
-
-  function compareRow(label, r, highlight) {
-    return "<tr" + (highlight ? ' class="base"' : "") + "><th scope=\"row\">" + label + "</th>" +
-      '<td class="num">' + money(r.capexTotal) + "</td>" +
-      '<td class="num">' + yrs(r.payback) + "</td>" +
-      '<td class="num">' + money(r.net25) + "</td></tr>";
-  }
-
-  /** Four futures against the current settings; the policy row flips whichever way is meaningful. */
-  function scenariosFor(o) {
-    return [
-      { label: "Your settings", base: true, apply: function (x) { return x; } },
-      o.netMetering
-        ? { label: "Net metering ends", tag: "SEG-only 15p", apply: toSeg }
-        : { label: "Net metering restored", tag: "1:1 credit", apply: toNetMetering },
-      {
-        label: "Energy inflation",
-        tagOf: function (s) { return (Math.max(0, s.inflation - 0.02) * 100).toFixed(1) + "%/yr"; },
-        apply: function (s) { var c = clone(s); c.inflation = Math.max(0, s.inflation - 0.02); return c; }
-      },
-      {
-        label: "Energy inflation",
-        tagOf: function (s) { return (Math.min(0.14, s.inflation + 0.02) * 100).toFixed(1) + "%/yr"; },
-        apply: function (s) { var c = clone(s); c.inflation = Math.min(0.14, s.inflation + 0.02); return c; }
-      },
-      {
-        label: "SEG-only at 2%/yr inflation",
-        tag: "worst case",
-        apply: function (s) { var c = toSeg(s); c.inflation = 0.02; return c; }
-      }
-    ];
-  }
-
-  function render() {
-    var s = state.settings;
-    if (!state.site) { return; }
-
-    var m = model(s);
-    var noBat = s.battery.enabled ? model(withoutBattery(s)) : null;
-    var pb = m.payback;
-    var storageNote = "";
-
-    if (noBat && pb !== null && noBat.payback !== null) {
-      var d = pb - noBat.payback;
-      storageNote = d > 0.05
-        ? " Storage adds <b>" + nf1.format(d) + " yr</b> to payback."
-        : d < -0.05
-          ? " Storage shortens payback by <b>" + nf1.format(-d) + " yr</b>."
-          : " Storage is roughly payback-neutral.";
-    }
-
-    els.payback.textContent = pb === null ? "25+" : nf1.format(pb);
-    els.paybackNote.innerHTML = (pb === null
-      ? "Does not recover <b>" + money(m.capexTotal) + "</b> within 25 years at these settings."
-      : "Recovers <b>" + money(m.capexTotal) + "</b> in " + (Math.ceil(pb) === 1 ? "year 1" : "year " + Math.ceil(pb)) +
-        ", then earns <b>" + money(m.net25) + "</b> over 25 years.") + storageNote;
-
-    els.statYield.textContent = kwh(m.pv);
-    els.statSpecific.textContent = "kWh/kWp for " + state.site.site.name;
-    els.statSelf.textContent = pct(m.selfShare);
-    els.statSelfNote.textContent = kwh(m.self) + " of " + kwh(m.pv);
-    els.statSave.textContent = money(m.firstYearSaving) + "/yr";
-    els.statBill.textContent = "bill falls to " + money(m.billWithSolar);
-    els.statExport.textContent = kwh(m.exported);
-    els.statExportNote.textContent = "credited at " + (m.exportRate * 100).toFixed(1) + "p/kWh";
-
-    // Scenario table
-    var rows = "", basePb = pb;
-    scenariosFor(s).forEach(function (sc) {
-      var r = model(sc.apply(s));
-      var delta = "\u2014", deltaClass = "num";
-      if (sc.base) {
-        delta = "\u2014";
-      } else if (r.payback === null || basePb === null) {
-        delta = r.payback === null ? ">25" : "n/a";
-        deltaClass = "num neg";
-      } else {
-        var d = r.payback - basePb;
-        delta = (d >= 0 ? "+" : "\u2212") + nf1.format(Math.abs(d)) + " yr";
-        // A shorter payback is the good outcome here.
-        deltaClass = "num " + (d > 0.01 ? "neg" : d < -0.01 ? "pos" : "");
-      }
-      var tag = sc.tagOf ? sc.tagOf(s) : sc.tag;
-      rows += '<tr' + (sc.base ? ' class="base"' : "") + '><th scope="row">' + sc.label +
-        (tag ? '<span class="tag">' + tag + "</span>" : "") + "</th>" +
-        '<td class="num">' + yrs(r.payback) + "</td>" +
-        '<td class="' + deltaClass + '">' + delta + "</td></tr>";
-    });
-    els.scenarioBody.innerHTML = rows;
-
-    // With / without storage
-    els.compareCard.classList.toggle("is-hidden", !noBat);
-    if (noBat) {
-      els.compareSize.textContent = "same roof, same tariff, " + nf1.format(s.size) + " kWp array";
-      els.compareBody.innerHTML = compareRow("No battery", noBat, false) +
-        compareRow(nf1.format(s.battery.kwh) + " kWh battery", m, true);
-    }
-
-    // Charts
-    var monthly = state.site.monthlyKwhPerKwp.map(function (v) { return v * s.size; });
-    els.monthlyChart.innerHTML = barChart(monthly, MONTHS);
-
-    els.cashChart.innerHTML = cashChart(m, noBat);
-    els.cashLegend.innerHTML = noBat
-      ? '<span><i class="sw" aria-hidden="true"></i>With storage</span><span><i class="sw alt" aria-hidden="true"></i>Without storage</span>'
-      : "";
-    els.dayJul.innerHTML = dayChart(m.days.jul, "July · average day");
-    els.dayJan.innerHTML = dayChart(m.days.jan, "January · average day");
-
-    // Provenance
-    var site = state.site;
-    els.siteMeta.textContent = Math.round(site.annualKwhPerKwp) + " kWh/kWp";
-    els.chipSource.textContent = site.method.radiationDb + " \u00b7 " + site.method.tilt + "\u00b0 / S \u00b7 " + site.method.losses + "% losses";
-    els.fetchedNote.textContent = "Source: PVGIS " + site.method.radiationDb + " \u00b7 " + site.method.years +
-      " \u00b7 " + site.site.name + " " + site.site.lat.toFixed(2) + "\u00b0, " + site.site.lon.toFixed(2) +
-      "\u00b0 \u00b7 fetched " + site.method.fetched;
-  }
-
-  /* ------------------------------------------------------------------ *
-   * Data loading
-   * ------------------------------------------------------------------ */
-  function loadSite(slug) {
-    els.paybackNote.textContent = "Loading PVGIS series\u2026";
-    return fetch("data/pvgis/" + slug + ".json")
-      .then(function (r) {
-        if (!r.ok) { throw new Error("HTTP " + r.status); }
-        return r.json();
-      })
-      .then(function (json) {
-        if (!json.hourlyWPerKwp || json.hourlyWPerKwp.length !== HOURS) {
-          throw new Error("unexpected series length");
-        }
-        state.site = json;
-        state.settings = readSettings();
-        render();
-      })
-      .catch(function (err) {
-        els.payback.textContent = "\u2014";
-        els.paybackNote.textContent = "Could not load the PVGIS series (" + err.message +
-          "). Serve this folder over HTTP — file:// blocks local JSON fetches.";
-      });
-  }
-
-  function init() {
-    fetch("data/pvgis/index.json")
-      .then(function (r) { return r.json(); })
-      .then(function (json) {
-        state.sites = json.sites;
-        els.site.innerHTML = json.sites.map(function (s) {
-          return '<option value="' + s.slug + '">' + s.name + " \u2014 " + Math.round(s.annualKwhPerKwp) + " kWh/kWp</option>";
-        }).join("");
-        var london = json.sites.find(function (s) { return s.slug === "london"; });
-        if (london) { els.site.value = london.slug; }
-        return loadSite(els.site.value);
-      })
-      .catch(function (err) {
-        els.paybackNote.textContent = "Could not load data/pvgis/index.json (" + err.message +
-          "). Run `node scripts/fetch-pvgis.mjs`, then serve this folder over HTTP.";
-      });
-  }
-
-  /* ------------------------------------------------------------------ *
-   * Events
-   * ------------------------------------------------------------------ */
-  function onChange() {
-    state.settings = readSettings();
-    syncOutputs(state.settings);
-    render();
-  }
-
-  Array.prototype.forEach.call(
-    [els.size, els.capex, els.consumption, els.tariff, els.exportrate, els.inflation, els.batteryKwh, els.batteryCost],
-    function (input) { input.addEventListener("input", onChange); }
-  );
-  els.netmetering.addEventListener("change", onChange);
-  els.battery.addEventListener("change", onChange);
-  els.site.addEventListener("change", function () { loadSite(els.site.value); });
-
-  state.settings = readSettings();
-  syncOutputs(state.settings);
-  init();
-})();
-</script>
+<script src="app.js"></script>
 </body>
 </html>
