@@ -29,7 +29,7 @@ a{color:inherit}
 /* ---------- masthead ---------- */
 .topbar{border-bottom:1px solid var(--line)}
 .topbar-in{
-  max-width:1200px;margin:0 auto;padding:0 24px;min-height:64px;
+  width:100%;margin:0 auto;padding:0 clamp(24px,3vw,64px);min-height:64px;
   display:flex;align-items:center;justify-content:space-between;gap:16px;
 }
 .brand{font-size:18px;font-weight:700;line-height:1;white-space:nowrap}
@@ -37,11 +37,12 @@ a{color:inherit}
 @media(max-width:760px){.meta{display:none}}
 
 /* ---------- page ---------- */
-.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+/* The page uses the whole window; only the text measures stay constrained. */
+.wrap{width:100%;margin:0 auto;padding:0 clamp(24px,3vw,64px)}
 
 /* ---------- hero ---------- */
 .hero{
-  display:grid;grid-template-columns:minmax(0,1fr) 520px;
+  display:grid;grid-template-columns:minmax(0,1fr) clamp(500px,32vw,580px);
   grid-template-areas:"verdict rail" "tiles rail" "chart chart";
   column-gap:48px;row-gap:24px;align-items:start;
   padding:24px 0 48px;
@@ -56,8 +57,8 @@ a{color:inherit}
 .eyebrow{font-size:12px;color:var(--muted)}
 /* The verdict is one statement, not a label above a number. */
 .headline{
-  display:block;margin-top:10px;font-size:clamp(24px,2.6vw,34px);font-weight:700;
-  line-height:1.18;color:var(--ink);max-width:30ch;text-wrap:balance;
+  display:block;margin-top:10px;font-size:clamp(24px,2.15vw,40px);font-weight:700;
+  line-height:1.18;color:var(--ink);max-width:none;text-wrap:balance;
 }
 .lead{display:inline;font-size:inherit;line-height:inherit;color:var(--ink);max-width:none}
 /* The city is worth spotting, but it is a place, not a button: a marker swipe, no fill. */
@@ -248,7 +249,7 @@ details.method[open] summary::after{content:"\2212"}
 /* ---------- footer ---------- */
 footer{
   border-top:1px solid var(--line);
-  padding:24px max(24px, calc((100% - 1200px) / 2 + 24px)) 48px;
+  padding:24px clamp(24px,3vw,64px) 48px;
   display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
   font-size:12px;line-height:1.2;color:var(--muted);
 }

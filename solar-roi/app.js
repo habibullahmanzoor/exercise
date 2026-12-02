@@ -278,7 +278,8 @@
 
   function cashChart(main, comparison, width) {
     var W = Math.max(200, Math.round(width || 760));
-    var H = W >= 900 ? 320 : 300, padL = 68, padR = 16, padT = 20, padB = 32;
+    // Height grows with width so a full-bleed page does not flatten the curve.
+    var H = Math.round(Math.min(430, Math.max(300, W * 0.22))), padL = 68, padR = 16, padT = 20, padB = 32;
     var series = main.series;
     var all = comparison ? series.concat(comparison.series) : series;
     var min = Math.min.apply(null, all), max = Math.max.apply(null, all);
@@ -340,7 +341,8 @@
   }
 
   function dayChart(day, title, width) {
-    var W = Math.max(200, Math.round(width || 420)), H = 210, padL = 46, padR = 10, padT = 24, padB = 24;
+    var W = Math.max(200, Math.round(width || 420));
+    var H = Math.round(Math.min(290, Math.max(200, W * 0.38))), padL = 46, padR = 10, padT = 24, padB = 24;
     var plotW = W - padL - padR, plotH = H - padT - padB;
     var max = 0, i;
     for (i = 0; i < 24; i++) { max = Math.max(max, day.pv[i], day.load[i]); }
